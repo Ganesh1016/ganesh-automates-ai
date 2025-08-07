@@ -9,18 +9,19 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        primary: "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-primary hover:scale-105",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300",
+        primary: "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-glow hover:scale-105 transition-all duration-300",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-border bg-transparent text-foreground hover:bg-secondary hover:text-secondary-foreground",
+          "border border-glass-border glass-card text-foreground hover:glass-gradient hover:border-primary/40 transition-all duration-300",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+          "glass-card text-secondary-foreground hover:glass-gradient border border-glass-border transition-all duration-300",
+        ghost: "hover:glass-gradient hover:text-accent-foreground transition-all duration-300",
         link: "text-primary underline-offset-4 hover:underline",
-        hero: "gradient-primary text-background font-semibold hover:shadow-glow hover:scale-105",
-        cta: "bg-accent text-accent-foreground border border-primary/20 hover:bg-accent/80 hover:border-primary/40 hover:shadow-primary",
+        hero: "gradient-primary text-background font-semibold hover:shadow-glow hover:scale-105 transition-all duration-300",
+        glass: "glass-card text-foreground border border-glass-border hover:glass-gradient hover:border-primary/40 hover:shadow-glow transition-all duration-300",
+        cta: "bg-primary text-primary-foreground border border-primary/20 hover:bg-primary/80 hover:border-primary/60 hover:shadow-glow hover:scale-105 transition-all duration-300",
       },
       size: {
         default: "h-10 px-4 py-2",

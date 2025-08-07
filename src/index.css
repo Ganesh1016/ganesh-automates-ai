@@ -16,17 +16,17 @@
     --popover: 0 0% 5%;
     --popover-foreground: 0 0% 98%;
 
-    /* Brand colors */
-    --primary: 142 86% 50%;
-    --primary-foreground: 0 0% 3%;
+    /* Brand colors - Blue Tech Theme */
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 98%;
 
-    --secondary: 0 0% 8%;
+    --secondary: 215 28% 17%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 8%;
+    --muted: 215 28% 17%;
     --muted-foreground: 0 0% 65%;
 
-    --accent: 142 86% 50%;
+    --accent: 196 100% 47%;
     --accent-foreground: 0 0% 3%;
 
     --destructive: 0 84% 60%;
@@ -34,25 +34,33 @@
 
     --border: 0 0% 12%;
     --input: 0 0% 12%;
-    --ring: 142 86% 50%;
+    --ring: 210 100% 50%;
 
     --radius: 0.75rem;
 
-    /* Custom design tokens */
-    --primary-glow: 142 86% 60%;
+    /* Custom design tokens - Blue Tech Theme */
+    --primary-glow: 196 100% 60%;
+    --primary-light: 213 93% 68%;
     --success: 120 70% 50%;
     --warning: 45 93% 58%;
     --info: 210 100% 60%;
     
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(142 86% 50%) 0%, hsl(170 86% 50%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(0 0% 3%) 0%, hsl(0 0% 8%) 50%, hsl(0 0% 3%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(0 0% 5%) 0%, hsl(0 0% 8%) 100%);
+    /* Gradients - Tech Blue Theme */
+    --gradient-primary: linear-gradient(135deg, hsl(210 100% 50%) 0%, hsl(196 100% 47%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(222 84% 5%) 0%, hsl(215 28% 17%) 50%, hsl(222 84% 5%) 100%);
+    --gradient-card: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.6) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
     
-    /* Shadows and effects */
-    --shadow-primary: 0 0 40px hsl(var(--primary) / 0.15);
-    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.4);
-    --shadow-glow: 0 0 60px hsl(var(--primary-glow) / 0.3);
+    /* Glassmorphic effects */
+    --glass-bg: rgba(15, 23, 42, 0.7);
+    --glass-border: rgba(96, 165, 250, 0.2);
+    --glass-blur: blur(20px);
+    
+    /* Shadows and effects - Blue Theme */
+    --shadow-primary: 0 0 40px hsl(210 100% 50% / 0.15);
+    --shadow-card: 0 8px 32px rgba(15, 23, 42, 0.5);
+    --shadow-glow: 0 0 60px hsl(196 100% 60% / 0.3);
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.3);
     
     /* Animation speeds */
     --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
@@ -103,6 +111,26 @@
     box-shadow: var(--shadow-glow);
   }
   
+  /* Glassmorphic utility classes */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+  }
+  
+  .glass-gradient {
+    background: var(--gradient-glass);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+  }
+  
+  .glow-border {
+    border: 1px solid transparent;
+    background: linear-gradient(var(--gradient-card)) padding-box,
+                linear-gradient(135deg, hsl(210 100% 50%), hsl(196 100% 47%)) border-box;
+  }
+  
   .transition-fast {
     transition: var(--transition-fast);
   }
@@ -125,7 +153,7 @@
   
   .floating-code {
     position: absolute;
-    color: hsl(var(--primary) / 0.1);
+    color: hsl(210 100% 50% / 0.1);
     font-family: 'JetBrains Mono', monospace;
     animation: float 20s infinite linear;
     font-size: 0.875rem;
