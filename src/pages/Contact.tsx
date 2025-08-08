@@ -39,22 +39,15 @@ export default function Contact() {
     {
       icon: Mail,
       label: "Email",
-      value: "ganesh@example.com",
-      href: "mailto:ganesh@example.com",
+      value: "ganeshgajelly.dev@gmail.com",
+      href: "mailto:ganeshgajelly.dev@gmail.com",
       primary: true,
     },
     {
       icon: MessageCircle,
       label: "WhatsApp",
-      value: "+91 12345 67890",
-      href: "https://wa.me/911234567890",
-      primary: false,
-    },
-    {
-      icon: MessageCircle,
-      label: "Telegram",
-      value: "@ganeshgajelly",
-      href: "https://t.me/ganeshgajelly",
+      value: "+91 7400104321",
+      href: "https://wa.me/917400104321",
       primary: false,
     },
     {

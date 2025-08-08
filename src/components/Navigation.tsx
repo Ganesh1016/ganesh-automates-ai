@@ -22,9 +22,9 @@ export const Navigation: React.FC = () => {
           {/* Logo */}
           <Link
             to="/"
-            className="text-xl font-bold text-foreground hover:text-primary transition-colors"
+            className="text-3xl font-black tracking-tighter text-foreground hover:text-primary transition-colors"
           >
-            Ganesh<span className="text-primary">.</span>
+            GG<span className="text-primary">.</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -80,9 +80,16 @@ export const Navigation: React.FC = () => {
                   {item.label}
                 </Link>
               ))}
-              <Button variant="primary" size="sm" className="self-start">
-                Book a Call
-              </Button>
+              <a
+                href="https://calendly.com/ganeshgajelly-dev/30min"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="self-start"
+              >
+                <Button variant="primary" size="sm">
+                  Book a Call
+                </Button>
+              </a>
             </div>
           </nav>
         )}
