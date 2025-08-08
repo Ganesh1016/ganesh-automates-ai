@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { Menu, X } from 'lucide-react';
+import React, { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
 
 const navItems = [
-  { href: '/', label: 'Home' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/services', label: 'Services' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: "/", label: "Home" },
+  // { href: '/projects', label: 'Projects' },
+  // { href: '/services', label: 'Services' },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export const Navigation: React.FC = () => {
@@ -20,7 +20,10 @@ export const Navigation: React.FC = () => {
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="text-xl font-bold text-foreground hover:text-primary transition-colors">
+          <Link
+            to="/"
+            className="text-xl font-bold text-foreground hover:text-primary transition-colors"
+          >
             Ganesh<span className="text-primary">.</span>
           </Link>
 
@@ -32,8 +35,8 @@ export const Navigation: React.FC = () => {
                 to={item.href}
                 className={`text-sm font-medium transition-colors hover:text-primary ${
                   location.pathname === item.href
-                    ? 'text-primary'
-                    : 'text-muted-foreground'
+                    ? "text-primary"
+                    : "text-muted-foreground"
                 }`}
               >
                 {item.label}
@@ -69,8 +72,8 @@ export const Navigation: React.FC = () => {
                   to={item.href}
                   className={`text-sm font-medium transition-colors hover:text-primary ${
                     location.pathname === item.href
-                      ? 'text-primary'
-                      : 'text-muted-foreground'
+                      ? "text-primary"
+                      : "text-muted-foreground"
                   }`}
                   onClick={() => setIsOpen(false)}
                 >

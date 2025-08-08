@@ -1,58 +1,67 @@
-import React, { useState } from 'react';
-import { Layout } from '@/components/Layout';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { Mail, MessageCircle, Phone, Linkedin, Github, Send } from 'lucide-react';
+import React, { useState } from "react";
+import { Layout } from "@/components/Layout";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import {
+  Mail,
+  MessageCircle,
+  Phone,
+  Linkedin,
+  Github,
+  Send,
+} from "lucide-react";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    project: '',
+    name: "",
+    email: "",
+    project: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Handle form submission
-    console.log('Form submitted:', formData);
+    console.log("Form submitted:", formData);
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     }));
   };
 
   const contactMethods = [
     {
       icon: Mail,
-      label: 'Email',
-      value: 'ganesh@example.com',
-      href: 'mailto:ganesh@example.com',
+      label: "Email",
+      value: "ganesh@example.com",
+      href: "mailto:ganesh@example.com",
       primary: true,
     },
     {
       icon: MessageCircle,
-      label: 'WhatsApp',
-      value: '+91 12345 67890',
-      href: 'https://wa.me/911234567890',
+      label: "WhatsApp",
+      value: "+91 12345 67890",
+      href: "https://wa.me/911234567890",
       primary: false,
     },
     {
       icon: MessageCircle,
-      label: 'Telegram',
-      value: '@ganeshgajelly',
-      href: 'https://t.me/ganeshgajelly',
+      label: "Telegram",
+      value: "@ganeshgajelly",
+      href: "https://t.me/ganeshgajelly",
       primary: false,
     },
     {
       icon: Linkedin,
-      label: 'LinkedIn',
-      value: 'ganesh-gajelly',
-      href: 'https://linkedin.com/in/ganesh-gajelly',
+      label: "LinkedIn",
+      value: "ganesh-gajelly",
+      href: "https://linkedin.com/in/ganesh-gajelly",
       primary: false,
     },
   ];
@@ -75,7 +84,7 @@ export default function Contact() {
             {/* Contact Form */}
             <div className="gradient-card rounded-2xl border border-border p-8">
               <h2 className="text-2xl font-bold mb-6">Start a Conversation</h2>
-              
+
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <Label htmlFor="name">Your Name</Label>
@@ -89,7 +98,7 @@ export default function Contact() {
                     className="mt-2"
                   />
                 </div>
-                
+
                 <div>
                   <Label htmlFor="email">Email Address</Label>
                   <Input
@@ -103,7 +112,7 @@ export default function Contact() {
                     className="mt-2"
                   />
                 </div>
-                
+
                 <div>
                   <Label htmlFor="project">Tell me about your project</Label>
                   <Textarea
@@ -117,8 +126,13 @@ export default function Contact() {
                     className="mt-2"
                   />
                 </div>
-                
-                <Button type="submit" variant="primary" size="lg" className="w-full">
+
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="lg"
+                  className="w-full"
+                >
                   <Send size={16} />
                   Send Message
                 </Button>
@@ -137,18 +151,27 @@ export default function Contact() {
                       href={method.href}
                       className={`flex items-center gap-4 p-4 rounded-xl border transition-all duration-300 hover:scale-105 ${
                         method.primary
-                          ? 'bg-primary/10 border-primary/20 hover:bg-primary/20'
-                          : 'bg-secondary/50 border-border hover:bg-secondary/70'
+                          ? "bg-primary/10 border-primary/20 hover:bg-primary/20"
+                          : "bg-secondary/50 border-border hover:bg-secondary/70"
                       }`}
                     >
-                      <div className={`p-3 rounded-lg ${
-                        method.primary ? 'bg-primary/20' : 'bg-secondary'
-                      }`}>
-                        <method.icon size={20} className={method.primary ? 'text-primary' : 'text-foreground'} />
+                      <div
+                        className={`p-3 rounded-lg ${
+                          method.primary ? "bg-primary/20" : "bg-secondary"
+                        }`}
+                      >
+                        <method.icon
+                          size={20}
+                          className={
+                            method.primary ? "text-primary" : "text-foreground"
+                          }
+                        />
                       </div>
                       <div>
                         <div className="font-medium">{method.label}</div>
-                        <div className="text-sm text-muted-foreground">{method.value}</div>
+                        <div className="text-sm text-muted-foreground">
+                          {method.value}
+                        </div>
                       </div>
                     </a>
                   ))}
@@ -159,12 +182,20 @@ export default function Contact() {
               <div className="gradient-card rounded-2xl border border-border p-6">
                 <h3 className="text-xl font-bold mb-4">Book a Free Call</h3>
                 <p className="text-muted-foreground mb-6">
-                  Prefer to talk? Schedule a 30-minute discovery call to discuss your project in detail.
+                  Prefer to talk? Schedule a 30-minute discovery call to discuss
+                  your project in detail.
                 </p>
-                <Button variant="outline" className="w-full">
-                  <Phone size={16} />
-                  Schedule Call
-                </Button>
+                <a
+                  href="https://calendly.com/ganeshgajelly-dev/30min"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full"
+                >
+                  <Button variant="outline" className="w-full">
+                    <Phone size={16} />
+                    Schedule Call
+                  </Button>
+                </a>
               </div>
 
               {/* Social Links */}
