@@ -8,82 +8,39 @@
 
 @layer base {
   :root {
-    /* Dark theme colors */
-    --background: 0 0% 3%;
-    --foreground: 0 0% 98%;
+    /* Deeper base like the hero */
+    --background: 222 84% 5%;
+    --foreground: 220 14% 96%;
 
-    --card: 0 0% 5%;
-    --card-foreground: 0 0% 98%;
+    /* Cards: slightly lighter navy with glassy sheen */
+    --card: 222 60% 7%;
+    --card-foreground: 220 14% 96%;
 
-    --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 98%;
-
-    /* Brand colors - Blue Tech Theme */
+    /* Accents aligned to neon blue → indigo */
     --primary: 210 100% 50%;
-    --primary-foreground: 0 0% 98%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 215 28% 17%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 220 20% 16%;
+    --secondary-foreground: 220 14% 96%;
 
-    --muted: 215 28% 17%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 220 18% 18%;
+    --muted-foreground: 220 10% 68%;
 
-    --accent: 196 100% 47%;
-    --accent-foreground: 0 0% 3%;
+    --accent: 210 92% 56%;
+    --accent-foreground: 222 84% 5%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --border: 220 16% 18%;
+    --input: 220 16% 18%;
+    --ring: 210 100% 56%;
 
-    --border: 0 0% 12%;
-    --input: 0 0% 12%;
-    --ring: 210 100% 50%;
+    /* Gradients consistent with hero */
+    --gradient-primary: linear-gradient(135deg, hsl(210 100% 52%) 0%, hsl(232 94% 67%) 100%);
+    --gradient-card: linear-gradient(180deg, rgba(13, 18, 33, 0.9) 0%, rgba(18, 28, 48, 0.6) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(56, 189, 248, 0.10) 0%, rgba(99, 102, 241, 0.08) 100%);
 
-    --radius: 0.75rem;
-
-    /* Custom design tokens - Blue Tech Theme */
-    --primary-glow: 196 100% 60%;
-    --primary-light: 213 93% 68%;
-    --success: 120 70% 50%;
-    --warning: 45 93% 58%;
-    --info: 210 100% 60%;
-
-    /* Gradients - Tech Blue Theme */
-    --gradient-primary: linear-gradient(135deg, hsl(210 100% 50%) 0%, hsl(196 100% 47%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(222 84% 5%) 0%, hsl(215 28% 17%) 50%, hsl(222 84% 5%) 100%);
-    --gradient-card: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.6) 100%);
-    --gradient-glass: linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
-
-    /* Glassmorphic effects */
-    --glass-bg: rgba(15, 23, 42, 0.7);
-    --glass-border: rgba(96, 165, 250, 0.2);
-    --glass-blur: blur(20px);
-
-    /* Shadows and effects - Blue Theme */
-    --shadow-primary: 0 0 40px hsl(210 100% 50% / 0.15);
-    --shadow-card: 0 8px 32px rgba(15, 23, 42, 0.5);
-    --shadow-glow: 0 0 60px hsl(196 100% 60% / 0.3);
-    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.3);
-
-    /* Animation speeds */
-    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Shadows */
+    --shadow-card: 0 12px 40px rgba(2, 6, 23, 0.55);
+    --shadow-glow: 0 0 48px hsl(210 100% 56% / 0.28);
   }
 }
 
@@ -189,6 +146,14 @@
   }
 
   body {
-    @apply bg-foreground text-foreground;
+    @apply bg-background text-foreground;
   }
+}
+
+.glass-card {
+  background: var(--glass-bg, rgba(7, 12, 24, 0.72));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid hsl(215 75% 70% / 0.12);
+  box-shadow: var(--shadow-card);
 }
