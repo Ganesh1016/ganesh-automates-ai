@@ -29,14 +29,19 @@ const philosophy = [
       "Speed is a competitive advantage. I focus on rapid prototyping and continuous iteration to get products to market quickly.",
   },
   {
-    title: "AI should reduce work, not add complexity",
+    title: "Systems Over Hustle",
     description:
-      "AI tools should simplify workflows and eliminate repetitive tasks, not create more overhead or complicated interfaces.",
+      "A smart system running at 50% beats a tired human running at 110%. I build once, automate forever.",
   },
   {
-    title: "Startups don't need code. They need outcomes.",
+    title: "AI as a Force Multiplier",
     description:
-      "The goal isn't to write beautiful code—it's to solve real problems and create measurable business value.",
+      "AI isn’t here to replace thought — it’s here to make good ideas impossible to ignore and boring work disappear.",
+  },
+  {
+    title: "Small Details, Big Impact",
+    description:
+      "Whether it’s code readability or the last 2% of UI polish, I care about the micro — because it compounds into macro wins.",
   },
 ];
 
