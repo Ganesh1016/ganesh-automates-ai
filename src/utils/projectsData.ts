@@ -54,6 +54,27 @@ export const projects = [
     role: "Tech Lead",
     company: "AgenC",
     badge: "MULTI-TENANCY",
+    problemMd: `
+### My thoughts
+We discovered content teams were reinventing the wheel weekly…
+
+- Stakeholders lacked visibility
+- Publishing cadence was inconsistent
+
+> Lesson: standardize briefs and automate QA.
+
+`,
+    solutionMd: `
+### Behind the scenes
+We built a workflow builder with guardrails:
+1. AI draft → human edit → policy check
+2. Auto-schedule to channels with best-time heuristics
+`,
+    impactMd: `
+### Key learnings
+- 3× publishing frequency came **after** we added review queues
+- The win wasn't just AI; it was *process visibility*
+`,
     media: [
       {
         id: "1",
@@ -70,79 +91,79 @@ export const projects = [
       },
     ],
   },
-  {
-    id: 2,
-    slug: "saas-analytics-dashboard",
-    logo: "/media/agenc-logo.png",
-    title: "SaaS Analytics Dashboard",
-    summary: "Generate, schedule, and optimize multi-channel content with AI.",
-    description:
-      "Real-time analytics dashboard for SaaS businesses with AI-powered insights and automated reporting.",
-    problem:
-      "SaaS founders losing visibility into key metrics and user behavior",
-    solution:
-      "Comprehensive dashboard with AI insights, automated reports, and predictive analytics",
-    stack: ["React", "FastAPI", "PostgreSQL", "Redis", "Chart.js", "AWS"],
-    impact: "50% faster decision making, 25% improvement in user retention",
-    image: "/placeholder.svg",
-    github: "#",
-    demo: "#",
-    featured: true,
-    year: "2025",
-    role: "Tech Lead",
-    company: "AgenC",
-    badge: "MULTI-TENANCY",
-    media: [
-      {
-        id: "1",
-        type: "image",
-        src: "/media/agenc-01.jpg",
-        caption: "Dashboard",
-      },
-      {
-        id: "2",
-        type: "video",
-        src: "/media/agenc-demo.mp4",
-        poster: "/media/agenc-poster.jpg",
-        caption: "Workflow builder",
-      },
-    ],
-  },
-  {
-    id: 3,
-    slug: "workflow-automation",
-    logo: "/media/agenc-logo.png",
-    title: "Workflow Automation Suite",
-    summary: "Generate, schedule, and optimize multi-channel content with AI.",
-    description:
-      "Custom automation platform connecting multiple APIs and services for seamless business operations.",
-    problem: "Manual processes causing delays and human errors across teams",
-    solution:
-      "Visual workflow builder with 100+ integrations and custom logic capabilities",
-    stack: ["Node.js", "React", "MongoDB", "RabbitMQ", "Docker", "AWS"],
-    impact: "90% reduction in manual tasks, saving 20 hours per week per team",
-    image: "/placeholder.svg",
-    github: "#",
-    demo: "#",
-    featured: false,
-    year: "2025",
-    role: "Tech Lead",
-    company: "AgenC",
-    badge: "MULTI-TENANCY",
-    media: [
-      {
-        id: "1",
-        type: "image",
-        src: "/media/agenc-01.jpg",
-        caption: "Dashboard",
-      },
-      {
-        id: "2",
-        type: "video",
-        src: "/media/agenc-demo.mp4",
-        poster: "/media/agenc-poster.jpg",
-        caption: "Workflow builder",
-      },
-    ],
-  },
+  // {
+  //   id: 2,
+  //   slug: "saas-analytics-dashboard",
+  //   logo: "/media/agenc-logo.png",
+  //   title: "SaaS Analytics Dashboard",
+  //   summary: "Generate, schedule, and optimize multi-channel content with AI.",
+  //   description:
+  //     "Real-time analytics dashboard for SaaS businesses with AI-powered insights and automated reporting.",
+  //   problem:
+  //     "SaaS founders losing visibility into key metrics and user behavior",
+  //   solution:
+  //     "Comprehensive dashboard with AI insights, automated reports, and predictive analytics",
+  //   stack: ["React", "FastAPI", "PostgreSQL", "Redis", "Chart.js", "AWS"],
+  //   impact: "50% faster decision making, 25% improvement in user retention",
+  //   image: "/placeholder.svg",
+  //   github: "#",
+  //   demo: "#",
+  //   featured: true,
+  //   year: "2025",
+  //   role: "Tech Lead",
+  //   company: "AgenC",
+  //   badge: "MULTI-TENANCY",
+  //   media: [
+  //     {
+  //       id: "1",
+  //       type: "image",
+  //       src: "/media/agenc-01.jpg",
+  //       caption: "Dashboard",
+  //     },
+  //     {
+  //       id: "2",
+  //       type: "video",
+  //       src: "/media/agenc-demo.mp4",
+  //       poster: "/media/agenc-poster.jpg",
+  //       caption: "Workflow builder",
+  //     },
+  //   ],
+  // },
+  // {
+  //   id: 3,
+  //   slug: "workflow-automation",
+  //   logo: "/media/agenc-logo.png",
+  //   title: "Workflow Automation Suite",
+  //   summary: "Generate, schedule, and optimize multi-channel content with AI.",
+  //   description:
+  //     "Custom automation platform connecting multiple APIs and services for seamless business operations.",
+  //   problem: "Manual processes causing delays and human errors across teams",
+  //   solution:
+  //     "Visual workflow builder with 100+ integrations and custom logic capabilities",
+  //   stack: ["Node.js", "React", "MongoDB", "RabbitMQ", "Docker", "AWS"],
+  //   impact: "90% reduction in manual tasks, saving 20 hours per week per team",
+  //   image: "/placeholder.svg",
+  //   github: "#",
+  //   demo: "#",
+  //   featured: false,
+  //   year: "2025",
+  //   role: "Tech Lead",
+  //   company: "AgenC",
+  //   badge: "MULTI-TENANCY",
+  //   media: [
+  //     {
+  //       id: "1",
+  //       type: "image",
+  //       src: "/media/agenc-01.jpg",
+  //       caption: "Dashboard",
+  //     },
+  //     {
+  //       id: "2",
+  //       type: "video",
+  //       src: "/media/agenc-demo.mp4",
+  //       poster: "/media/agenc-poster.jpg",
+  //       caption: "Workflow builder",
+  //     },
+  //   ],
+  // },
 ];

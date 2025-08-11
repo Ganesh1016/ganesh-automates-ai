@@ -78,7 +78,7 @@ export default function Projects() {
                       )}
 
                       <header>
-                        <h3 className="text-2xl md:text-3xl font-bold mb-3 hover:underline decoration-sky-400/40">
+                        <h3 className="text-2xl md:text-3xl font-bold mb-3 decoration-sky-400/40">
                           {p.title}
                         </h3>
 
@@ -121,18 +121,18 @@ export default function Projects() {
                       </div>
 
                       <div className="flex flex-wrap gap-3 pt-2">
-                        <Button asChild className="h-10 rounded-xl">
+                        {/* <Button asChild className="h-10 rounded-xl">
                           <a href={p.github} target="_blank" rel="noreferrer">
                             <Github className="mr-2 h-4 w-4" /> View Code
                           </a>
-                        </Button>
+                        </Button> */}
                         <Button
                           asChild
                           variant="secondary"
                           className="h-10 rounded-xl bg-white/8 text-white hover:bg-white/15"
                         >
                           <a href={p.demo} target="_blank" rel="noreferrer">
-                            <ExternalLink className="mr-2 h-4 w-4" /> Live Demo
+                            <ExternalLink className="mr-2 h-4 w-4" /> Visit
                           </a>
                         </Button>
                       </div>

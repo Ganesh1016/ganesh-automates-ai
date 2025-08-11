@@ -1,11 +1,14 @@
 // routes/projects/[slug].tsx
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
+import { Calendar, Briefcase, Building2 } from "lucide-react";
+import ReactMarkdown from "react-markdown"; // npm i react-markdown remark-gfm
+import remarkGfm from "remark-gfm";
+
 import { MediaCarousel } from "@/components/MediaCarousel";
-import { MediaLightbox } from "@/components/MediaLightBox";
 import { ThoughtsForm } from "@/components/ThoughtsForm";
 import { BeamBadge } from "@/components/BeamBadge";
-import { projects } from "@/utils/projectsData"; // Assuming you have a projects data file
+import { projects } from "@/utils/projectsData";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -16,10 +19,7 @@ export default function ProjectDetail() {
     <section className="relative min-h-screen pt-24 pb-20">
       {/* HERO */}
       <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 md:grid-cols-[340px_1fr]">
-        <BeamBadge
-          logo={project.logo}
-          label={project.badge || "MULTI-TENANCY"}
-        />
+        <BeamBadge logo={project.logo} label={project.badge || "PROJECT"} />
 
         <div className="self-center">
           <h1 className="text-3xl md:text-5xl font-extrabold mb-3 bg-gradient-to-b from-white to-white/80 bg-clip-text text-transparent">
@@ -27,22 +27,16 @@ export default function ProjectDetail() {
           </h1>
           <p className="text-white/70 text-lg mb-6">{project.summary}</p>
 
-          {/* Quick meta */}
-          <ul className="flex flex-wrap gap-3 text-sm text-white/70">
-            <li className="rounded-full border border-white/10 bg-white/5 px-3 py-1">
-              {project.year}
-            </li>
-            <li className="rounded-full border border-white/10 bg-white/5 px-3 py-1">
-              {project.role}
-            </li>
-            <li className="rounded-full border border-white/10 bg-white/5 px-3 py-1">
-              {project.company}
-            </li>
-          </ul>
+          {/* Meta chips (distinct from tech stack) */}
+          <MetaChips
+            year={project.year}
+            role={project.role}
+            company={project.company}
+          />
 
-          {/* Stack */}
+          {/* Stack tags */}
           <div className="mt-4 flex flex-wrap gap-2">
-            {project.stack.map((t) => (
+            {project.stack?.map((t: string) => (
               <span
                 key={t}
                 className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70"
@@ -56,21 +50,40 @@ export default function ProjectDetail() {
 
       {/* MEDIA */}
       <div className="relative z-10 mx-auto mt-12 max-w-6xl px-6">
-        <MediaCarousel items={project.media} />
+        <MediaCarousel items={project.media || []} />
       </div>
 
-      {/* CASE STUDY */}
-      <div className="relative z-10 mx-auto mt-12 grid max-w-6xl gap-8 px-6 md:grid-cols-3">
-        <InfoBlock title="Problem" text={project.problem} />
-        <InfoBlock title="Solution" text={project.solution} />
-        <InfoBlock title="Impact" text={project.impact} strong />
+      {/* CASE STUDY — Narrative sections */}
+      <div className="relative z-10 mx-auto mt-12 max-w-6xl px-6 space-y-8">
+        <NarrativeSection
+          id="problem"
+          title="Problem"
+          intro={project.problem}
+          md={project.problemMd}
+          accent="from-rose-500/15 to-transparent"
+        />
+        <NarrativeSection
+          id="solution"
+          title="Solution"
+          intro={project.solution}
+          md={project.solutionMd}
+          accent="from-sky-500/15 to-transparent"
+        />
+        <NarrativeSection
+          id="impact"
+          title="Impact"
+          intro={project.impact}
+          md={project.impactMd}
+          accent="from-emerald-500/15 to-transparent"
+          strong
+        />
       </div>
 
       {/* THOUGHTS */}
       <div className="relative z-10 mx-auto mt-14 max-w-3xl px-6">
         <h3 className="mb-2 text-2xl font-bold">Share your thoughts</h3>
         <p className="mb-4 text-white/70">
-          Comments, suggestions, or questions—drop them here.
+          What stood out to you? Any questions or suggestions?
         </p>
         <ThoughtsForm projectSlug={project.slug} />
       </div>
@@ -78,13 +91,106 @@ export default function ProjectDetail() {
   );
 }
 
-function InfoBlock({ title, text, strong = false }) {
+/* ————— Subcomponents ————— */
+
+function MetaChips({
+  year,
+  role,
+  company,
+}: {
+  year?: string;
+  role?: string;
+  company?: string;
+}) {
+  const Chip = ({
+    icon,
+    children,
+  }: {
+    icon: React.ReactNode;
+    children: React.ReactNode;
+  }) => (
+    <span className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-1.5 text-xs text-white/80 backdrop-blur-md shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] hover:shadow-[0_0_32px_rgba(56,189,248,0.18)] transition">
+      {icon}
+      {children}
+    </span>
+  );
+
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
-      <h4 className="mb-2 font-semibold text-sky-400">{title}</h4>
-      <p className={strong ? "font-medium text-white" : "text-white/70"}>
-        {text}
-      </p>
-    </div>
+    <ul className="flex flex-wrap gap-3 text-sm">
+      {year && (
+        <li>
+          <Chip icon={<Calendar className="h-3.5 w-3.5 text-white/70" />}>
+            {year}
+          </Chip>
+        </li>
+      )}
+      {role && (
+        <li>
+          <Chip icon={<Briefcase className="h-3.5 w-3.5 text-white/70" />}>
+            {role}
+          </Chip>
+        </li>
+      )}
+      {company && (
+        <li>
+          <Chip icon={<Building2 className="h-3.5 w-3.5 text-white/70" />}>
+            {company}
+          </Chip>
+        </li>
+      )}
+    </ul>
+  );
+}
+
+function NarrativeSection({
+  id,
+  title,
+  intro,
+  md,
+  accent,
+  strong = false,
+}: {
+  id: string;
+  title: string;
+  intro?: string;
+  md?: string; // optional markdown for blog-style narrative
+  accent?: string; // tailwind gradient fragment
+  strong?: boolean;
+}) {
+  return (
+    <motion.section
+      id={id}
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-120px" }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+      className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] p-6 md:p-8 backdrop-blur-xl"
+    >
+      {/* soft accent wash */}
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${
+          accent || "from-sky-500/10 to-transparent"
+        } opacity-70`}
+      />
+
+      <div className="relative z-10">
+        <h4 className="mb-3 font-semibold text-sky-400">{title}</h4>
+
+        {/* intro summary (one-liner) */}
+        {intro && (
+          <p className={strong ? "font-medium text-white" : "text-white/80"}>
+            {intro}
+          </p>
+        )}
+
+        {/* rich narrative (markdown) */}
+        {md && (
+          <div className="prose prose-invert prose-sky mt-4 max-w-none">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{md}</ReactMarkdown>
+          </div>
+        )}
+      </div>
+    </motion.section>
   );
 }
