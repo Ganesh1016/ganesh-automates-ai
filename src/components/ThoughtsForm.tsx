@@ -42,8 +42,12 @@ export function ThoughtsForm({
       setMessage("");
       setName("");
       setEmail("");
-    } catch (err: any) {
-      setError("Something went wrong. Please try again.");
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(err.message || "Something went wrong. Please try again.");
+      } else {
+        setError("Something went wrong. Please try again.");
+      }
     } finally {
       setSending(false);
     }

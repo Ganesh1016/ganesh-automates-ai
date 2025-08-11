@@ -32,8 +32,8 @@ export function MediaLightbox({ items, open, startIndex = 0, onClose }: Props) {
     document.body.style.overflow = "hidden";
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
-      if (e.key === "ArrowRight") next();
-      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight") nextSlide();
+      if (e.key === "ArrowLeft") prevSlide();
     };
     window.addEventListener("keydown", handler);
     return () => {
@@ -47,11 +47,12 @@ export function MediaLightbox({ items, open, startIndex = 0, onClose }: Props) {
     if (open) setIndex(startIndex);
   }, [open, startIndex]);
 
-  function next() {
-    setIndex((i) => (i + 1) % total);
-  }
-  function prev() {
+  function prevSlide() {
     setIndex((i) => (i - 1 + total) % total);
+  }
+
+  function nextSlide() {
+    setIndex((i) => (i + 1) % total);
   }
 
   return (
@@ -82,8 +83,8 @@ export function MediaLightbox({ items, open, startIndex = 0, onClose }: Props) {
               drag="x"
               dragElastic={0.08}
               onDragEnd={(_, info) => {
-                if (info.offset.x < -80) next();
-                if (info.offset.x > 80) prev();
+                if (info.offset.x < -80) nextSlide();
+                if (info.offset.x > 80) prevSlide();
               }}
             >
               {active.type === "image" ? (
@@ -96,7 +97,7 @@ export function MediaLightbox({ items, open, startIndex = 0, onClose }: Props) {
               ) : (
                 <video
                   src={active.src}
-                  poster={(active as any).poster}
+                  poster={active.poster}
                   controls
                   className="max-h-[88vh] max-w-[88vw] rounded-xl bg-black shadow-2xl"
                 />
@@ -121,14 +122,14 @@ export function MediaLightbox({ items, open, startIndex = 0, onClose }: Props) {
                 <button
                   aria-label="Previous"
                   className="absolute left-4 top-1/2 -translate-y-1/2 rounded-lg border border-white/10 bg-white/10 p-2 text-white/90 backdrop-blur transition hover:bg-white/15"
-                  onClick={prev}
+                  onClick={prevSlide}
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <button
                   aria-label="Next"
                   className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg border border-white/10 bg-white/10 p-2 text-white/90 backdrop-blur transition hover:bg-white/15"
-                  onClick={next}
+                  onClick={nextSlide}
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>

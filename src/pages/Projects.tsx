@@ -2,18 +2,23 @@ import React from "react";
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, ArrowUpRight, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { projects } from "@/utils/projectsData";
 import { Link } from "react-router-dom";
 
-const container = {
+const container: Variants = {
   hidden: { opacity: 0, y: 20 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { staggerChildren: 0.08, duration: 0.45, ease: "easeOut" },
+    transition: {
+      staggerChildren: 0.1,
+      duration: 0.5,
+      ease: [0.42, 0, 0.58, 1],
+    },
   },
 };
+
 const item = { hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } };
 
 export default function Projects() {
