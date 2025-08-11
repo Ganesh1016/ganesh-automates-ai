@@ -1,6 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 
 /* Ganesh Portfolio Design System - Dark Premium Theme */
 
@@ -44,24 +46,24 @@
     --success: 120 70% 50%;
     --warning: 45 93% 58%;
     --info: 210 100% 60%;
-    
+
     /* Gradients - Tech Blue Theme */
     --gradient-primary: linear-gradient(135deg, hsl(210 100% 50%) 0%, hsl(196 100% 47%) 100%);
     --gradient-hero: linear-gradient(135deg, hsl(222 84% 5%) 0%, hsl(215 28% 17%) 50%, hsl(222 84% 5%) 100%);
     --gradient-card: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.6) 100%);
     --gradient-glass: linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
-    
+
     /* Glassmorphic effects */
     --glass-bg: rgba(15, 23, 42, 0.7);
     --glass-border: rgba(96, 165, 250, 0.2);
     --glass-blur: blur(20px);
-    
+
     /* Shadows and effects - Blue Theme */
     --shadow-primary: 0 0 40px hsl(210 100% 50% / 0.15);
     --shadow-card: 0 8px 32px rgba(15, 23, 42, 0.5);
     --shadow-glow: 0 0 60px hsl(196 100% 60% / 0.3);
     --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.3);
-    
+
     /* Animation speeds */
     --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -86,31 +88,32 @@
 }
 
 @layer components {
+
   /* Custom utility classes */
   .gradient-primary {
     background: var(--gradient-primary);
   }
-  
+
   .gradient-hero {
     background: var(--gradient-hero);
   }
-  
+
   .gradient-card {
     background: var(--gradient-card);
   }
-  
+
   .shadow-primary {
     box-shadow: var(--shadow-primary);
   }
-  
+
   .shadow-card {
     box-shadow: var(--shadow-card);
   }
-  
+
   .shadow-glow {
     box-shadow: var(--shadow-glow);
   }
-  
+
   /* Glassmorphic utility classes */
   .glass-card {
     background: var(--glass-bg);
@@ -118,31 +121,31 @@
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
   }
-  
+
   .glass-gradient {
     background: var(--gradient-glass);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
   }
-  
+
   .glow-border {
     border: 1px solid transparent;
     background: linear-gradient(var(--gradient-card)) padding-box,
-                linear-gradient(135deg, hsl(210 100% 50%), hsl(196 100% 47%)) border-box;
+      linear-gradient(135deg, hsl(210 100% 50%), hsl(196 100% 47%)) border-box;
   }
-  
+
   .transition-fast {
     transition: var(--transition-fast);
   }
-  
+
   .transition-normal {
     transition: var(--transition-normal);
   }
-  
+
   .transition-slow {
     transition: var(--transition-slow);
   }
-  
+
   /* Animated background elements */
   .floating-elements {
     position: absolute;
@@ -150,7 +153,7 @@
     overflow: hidden;
     pointer-events: none;
   }
-  
+
   .floating-code {
     position: absolute;
     color: hsl(210 100% 50% / 0.1);
@@ -158,18 +161,21 @@
     animation: float 20s infinite linear;
     font-size: 0.875rem;
   }
-  
+
   @keyframes float {
     0% {
       transform: translateY(100vh) translateX(0);
       opacity: 0;
     }
+
     10% {
       opacity: 1;
     }
+
     90% {
       opacity: 1;
     }
+
     100% {
       transform: translateY(-100px) translateX(50px);
       opacity: 0;
@@ -183,6 +189,6 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-foreground text-foreground;
   }
 }

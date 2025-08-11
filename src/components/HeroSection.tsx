@@ -1,107 +1,176 @@
 import React from "react";
+import { motion } from "framer-motion";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Code, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
-import { BackgroundBeamsDemo } from "./BackgroundBeams";
 
-export const HeroSection: React.FC = () => {
+/**
+ * Drop-in hero section with a textured, Koyeb-like background.
+ * - Clean, minimal layout
+ * - Blue neon accent
+ * - Subtle animated grid, beams, and grain
+ * - Ready for Tailwind + shadcn/ui
+ */
+export default function HeroSection() {
   return (
-    <section
-      className="
-        relative min-h-[80vh] md:min-h-screen flex items-center justify-center
-        bg-[#070D1A] text-foreground overflow-hidden
-      "
-    >
-      {/* Subtle animated beams */}
-      <div className="absolute inset-0 opacity-60 pointer-events-none">
-        <BackgroundBeamsDemo />
-      </div>
+    <section className="relative min-h-screen w-full overflow-hidden">
+      <BackgroundTexture />
 
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 text-center">
-        <div className="max-w-4xl mx-auto">
-          {/* Badge */}
-          <div
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full
-                          text-xs font-medium mb-8
-                          bg-white/5 border border-white/10 text-muted-foreground"
-          >
-            <Zap size={14} className="text-sky-400" />
-            Full Stack Dev · AI Engineer · Automation Architect
-          </div>
+      <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-6 pt-28 pb-16 text-center md:pt-36">
+        {/* Badge */}
+        <motion.div
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs text-white/70 backdrop-blur"
+        >
+          <Sparkles className="h-3.5 w-3.5" />
+          Full‑Stack Dev • AI Engineer • Automation Architect
+        </motion.div>
 
-          {/* Headline */}
-          <h1 className="text-[40px] md:text-[64px] font-extrabold leading-[1.1] mb-6 tracking-tight">
-            I build{" "}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-blue-600 drop-shadow-[0_0_12px_rgba(56,189,248,0.35)]">
-              AI-powered tools
-            </span>
-            , <span className="text-sky-400">scalable MVPs</span>, and{" "}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-blue-600 drop-shadow-[0_0_12px_rgba(56,189,248,0.35)]">
-              smart workflows
-            </span>{" "}
-            for fast-moving teams.
-          </h1>
+        {/* Headline */}
+        <motion.h1
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.05 }}
+          className="mx-auto bg-gradient-to-b from-white to-white/80 bg-clip-text text-4xl font-extrabold leading-[1.1] text-transparent sm:text-5xl md:text-6xl"
+        >
+          I build <Accent>AI‑powered tools</Accent>, scalable MVPs, and
+          <Accent> smart workflows</Accent> for fast‑moving teams.
+        </motion.h1>
 
-          {/* Subtext */}
-          <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-            Helping startups and enterprises automate, optimize, and scale using
-            AI and clean code. From concept to deployment in days, not months.
-          </p>
+        {/* Subhead */}
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mx-auto mt-6 max-w-3xl text-balance text-base text-white/70 md:text-lg"
+        >
+          Helping startups and enterprises automate, optimize, and scale using
+          AI and clean code. From concept to deployment in days, not months.
+        </motion.p>
 
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Button asChild size="lg" className="group">
-              <Link to="/projects">
-                <Code size={18} />
-                View Projects
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
+        {/* CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-3"
+        >
+          <Link to="/projects">
+            <Button className="h-11 rounded-2xl px-5 text-base shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset]">
+              View Projects
             </Button>
-
-            <Button asChild variant="outline" size="lg">
-              <Link to="/services">Explore Services</Link>
+          </Link>
+          <Link to="/services">
+            <Button
+              variant="secondary"
+              className="h-11 rounded-2xl bg-white/5 px-5 text-base text-white hover:bg-white/10"
+            >
+              Explore Services
             </Button>
-
-            <Button asChild variant="cta" size="lg">
-              <a
-                href="https://calendly.com/ganeshgajelly-dev/30min"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Book a Call
-              </a>
+          </Link>
+          <a href="/book" className="group">
+            <Button className="h-11 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 px-5 text-base text-white shadow-lg shadow-blue-500/20 transition-[filter,transform] hover:brightness-110 active:scale-[0.99]">
+              Book a Call
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Button>
-          </div>
+          </a>
+        </motion.div>
 
-          {/* Tech row */}
-          <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-xs text-slate-400">
-            <span className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-              React & Node.js
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-              FastAPI & MongoDB
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-              OpenAI & LangChain
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-              AWS & Vercel
-            </span>
-          </div>
+        {/* Tech strip */}
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/50">
+          <span>React & Node.js</span>
+          <Dot />
+          <span>FastAPI & MongoDB</span>
+          <Dot />
+          <span>OpenAI & LangChain</span>
+          <Dot />
+          <span>AWS & Vercel</span>
         </div>
       </div>
 
-      {/* Soft top/bottom fades */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/30 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/30 to-transparent" />
+      
     </section>
   );
-};
+}
+
+function Accent({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="relative whitespace-nowrap text-transparent [text-shadow:0_0_24px_rgba(56,189,248,0.25)]">
+      <span className="bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 bg-clip-text">
+        {children}
+      </span>
+    </span>
+  );
+}
+
+function Dot() {
+  return (
+    <span className="mx-1 h-1 w-1 rounded-full bg-white/30 align-middle" />
+  );
+}
+
+/**
+ * Layered, performant background inspired by Koyeb
+ * (1) Deep navy base
+ * (2) Angled beams via conic gradients
+ * (3) Subtle animated grid
+ * (4) Grain overlay for texture
+ * (5) Soft radial glows
+ */
+function BackgroundTexture() {
+  return (
+    <div aria-hidden className="absolute inset-0 -z-0">
+      {/* Base */}
+      <div className="absolute inset-0 bg-[#050816]" />
+
+      {/* Beams / ribbons */}
+      <div className="absolute inset-0 opacity-[0.55] [background:conic-gradient(from_200deg_at_50%_50%,rgba(59,130,246,0.07)_0deg,transparent_120deg,transparent_240deg,rgba(99,102,241,0.07)_360deg)]" />
+
+      {/* Radial vignette */}
+      <div className="absolute inset-0 bg-[radial-gradient(1000px_600px_at_50%_-10%,rgba(56,189,248,0.15),transparent_60%),radial-gradient(600px_480px_at_80%_20%,rgba(99,102,241,0.18),transparent_60%),radial-gradient(700px_520px_at_20%_30%,rgba(29,78,216,0.18),transparent_60%)]" />
+
+      {/* Animated grid */}
+      <div className="absolute inset-0 opacity-[0.12] [mask-image:radial-gradient(70%_50%_at_50%_40%,black,transparent)]">
+        <Grid />
+      </div>
+    </div>
+  );
+}
+
+function Grid() {
+  return (
+    <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path
+            d="M 32 0 L 0 0 0 32"
+            fill="none"
+            stroke="white"
+            strokeOpacity="30"
+            strokeWidth="0.9"
+          />
+        </pattern>
+        <mask id="fade">
+          <rect x="0" y="0" width="100%" height="100%" fill="url(#g)" />
+          <radialGradient id="g">
+            <stop offset="80%" stopColor="white" />
+            <stop offset="100%" stopColor="black" />
+          </radialGradient>
+        </mask>
+      </defs>
+
+      {/* Slow parallax pan */}
+      <motion.rect
+        initial={{ x: 0, y: 0 }}
+        animate={{ x: -64, y: -32 }}
+        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+        width="200%"
+        height="200%"
+        fill="url(#p)"
+        mask="url(#fade)"
+      />
+    </svg>
+  );
+}
