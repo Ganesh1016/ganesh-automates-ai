@@ -63,7 +63,6 @@ const container = {
   },
 };
 const item = { hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } };
-// Vercel test
 
 export default function Projects() {
   return (
@@ -74,7 +73,7 @@ export default function Projects() {
 
         <motion.div
           className="relative z-10 mx-auto max-w-6xl px-6"
-          variants={container}
+          // variants={container}
           initial="hidden"
           animate="show"
         >
