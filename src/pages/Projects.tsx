@@ -3,56 +3,8 @@ import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, ArrowUpRight, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
-
-const projects = [
-  {
-    id: 1,
-    title: "AI Content Automation Platform",
-    description:
-      "End-to-end content generation platform using OpenAI GPT-4, with automated workflows for social media, blogs, and marketing copy.",
-    problem: "Marketing teams spending 40+ hours/week on content creation",
-    solution:
-      "AI-powered platform that generates, schedules, and optimizes content across multiple channels",
-    stack: ["React", "Node.js", "OpenAI", "MongoDB", "Redis", "Vercel"],
-    impact:
-      "80% reduction in content creation time, 3x increase in publishing frequency",
-    image: "/placeholder.svg",
-    github: "#",
-    demo: "#",
-    featured: true,
-  },
-  {
-    id: 2,
-    title: "SaaS Analytics Dashboard",
-    description:
-      "Real-time analytics dashboard for SaaS businesses with AI-powered insights and automated reporting.",
-    problem:
-      "SaaS founders losing visibility into key metrics and user behavior",
-    solution:
-      "Comprehensive dashboard with AI insights, automated reports, and predictive analytics",
-    stack: ["React", "FastAPI", "PostgreSQL", "Redis", "Chart.js", "AWS"],
-    impact: "50% faster decision making, 25% improvement in user retention",
-    image: "/placeholder.svg",
-    github: "#",
-    demo: "#",
-    featured: true,
-  },
-  {
-    id: 3,
-    title: "Workflow Automation Suite",
-    description:
-      "Custom automation platform connecting multiple APIs and services for seamless business operations.",
-    problem: "Manual processes causing delays and human errors across teams",
-    solution:
-      "Visual workflow builder with 100+ integrations and custom logic capabilities",
-    stack: ["Node.js", "React", "MongoDB", "RabbitMQ", "Docker", "AWS"],
-    impact: "90% reduction in manual tasks, saving 20 hours per week per team",
-    image: "/placeholder.svg",
-    github: "#",
-    demo: "#",
-    featured: false,
-  },
-];
+import { projects } from "@/utils/projectsData";
+import { Link } from "react-router-dom";
 
 const container = {
   hidden: { opacity: 0, y: 20 },
@@ -73,7 +25,7 @@ export default function Projects() {
 
         <motion.div
           className="relative z-10 mx-auto max-w-6xl px-6"
-          // variants={container}
+          variants={container}
           initial="hidden"
           animate="show"
         >
@@ -125,9 +77,11 @@ export default function Projects() {
                     )}
 
                     <header>
-                      <h3 className="text-2xl md:text-3xl font-bold mb-3">
-                        {p.title}
-                      </h3>
+                      <Link to={`/projects/${p.slug}`}>
+                        <h3 className="text-2xl md:text-3xl font-bold mb-3 hover:underline decoration-sky-400/40">
+                          {p.title}
+                        </h3>
+                      </Link>
                       <p className="text-base md:text-lg text-white/70">
                         {p.description}
                       </p>
@@ -185,38 +139,40 @@ export default function Projects() {
                   </div>
 
                   {/* Screenshot */}
-                  <motion.div
-                    whileHover={{ scale: 1.015 }}
-                    className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5"
-                  >
-                    <img
-                      src={p.image}
-                      alt={`${p.title} screenshot`}
-                      className="block h-72 w-full object-cover md:h-80"
-                    />
-                    {/* Shine */}
-                    <motion.span
-                      aria-hidden
-                      className="pointer-events-none absolute inset-0"
-                      initial={{ x: "-120%" }}
-                      whileHover={{ x: "120%" }}
-                      transition={{ duration: 1.2, ease: "easeOut" }}
-                      style={{
-                        background:
-                          "linear-gradient(110deg, transparent 0%, rgba(255,255,255,.10) 20%, transparent 40%)",
-                      }}
-                    />
-                    {/* Placeholder content if no screenshot */}
-                    {p.image === "/placeholder.svg" && (
-                      <div className="absolute inset-0 grid place-items-center">
-                        <div className="text-center text-white/60">
-                          <ArrowUpRight className="mx-auto mb-3 h-10 w-10 opacity-60" />
-                          <p>Project Screenshot</p>
-                          <p className="text-sm">Coming Soon</p>
+                  <Link to={`/projects/${p.slug}`} className="block">
+                    <motion.div
+                      whileHover={{ scale: 1.015 }}
+                      className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5"
+                    >
+                      <img
+                        src={p.image}
+                        alt={`${p.title} screenshot`}
+                        className="block h-72 w-full object-cover md:h-80"
+                      />
+                      {/* Shine */}
+                      <motion.span
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0"
+                        initial={{ x: "-120%" }}
+                        whileHover={{ x: "120%" }}
+                        transition={{ duration: 1.2, ease: "easeOut" }}
+                        style={{
+                          background:
+                            "linear-gradient(110deg, transparent 0%, rgba(255,255,255,.10) 20%, transparent 40%)",
+                        }}
+                      />
+                      {/* Placeholder content if no screenshot */}
+                      {p.image === "/placeholder.svg" && (
+                        <div className="absolute inset-0 grid place-items-center">
+                          <div className="text-center text-white/60">
+                            <ArrowUpRight className="mx-auto mb-3 h-10 w-10 opacity-60" />
+                            <p>Project Screenshot</p>
+                            <p className="text-sm">Coming Soon</p>
+                          </div>
                         </div>
-                      </div>
-                    )}
-                  </motion.div>
+                      )}
+                    </motion.div>
+                  </Link>
                 </div>
               </motion.article>
             ))}
