@@ -10,7 +10,7 @@ export function BeamBadge({ logo, label }: { logo?: string; label?: string }) {
         <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-sky-400/10 shadow-[0_0_60px_rgba(56,189,248,0.25)_inset]" />
 
         {/* Animated beam around border */}
-        <svg
+        {/* <svg
           className="absolute inset-0 h-full w-full"
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
@@ -25,7 +25,6 @@ export function BeamBadge({ logo, label }: { logo?: string; label?: string }) {
               <feGaussianBlur stdDeviation="1.6" />
             </filter>
           </defs>
-          {/* Path: rounded rect */}
           <motion.rect
             x="3"
             y="3"
@@ -43,7 +42,7 @@ export function BeamBadge({ logo, label }: { logo?: string; label?: string }) {
             transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
             filter="url(#blur)"
           />
-        </svg>
+        </svg> */}
 
         {/* Center logo */}
         <div className="absolute inset-0 grid place-items-center">
@@ -51,7 +50,7 @@ export function BeamBadge({ logo, label }: { logo?: string; label?: string }) {
             <img
               src={logo}
               alt="project logo"
-              className="h-20 w-20 opacity-90"
+              className="h-80 w-80 opacity-90"
             />
           ) : (
             <div className="h-20 w-20 rounded-xl bg-white/5" />

@@ -35,6 +35,7 @@ export const projects = [
   {
     id: 1,
     slug: "ai-content-automation",
+    logo: "/projects/agenc-logo.svg",
     title: "AI Content Automation Platform",
     summary: "Generate, schedule, and optimize multi-channel content with AI.",
     description:
@@ -72,6 +73,7 @@ export const projects = [
   {
     id: 2,
     slug: "saas-analytics-dashboard",
+    logo: "/media/agenc-logo.png",
     title: "SaaS Analytics Dashboard",
     summary: "Generate, schedule, and optimize multi-channel content with AI.",
     description:
@@ -109,6 +111,7 @@ export const projects = [
   {
     id: 3,
     slug: "workflow-automation",
+    logo: "/media/agenc-logo.png",
     title: "Workflow Automation Suite",
     summary: "Generate, schedule, and optimize multi-channel content with AI.",
     description:

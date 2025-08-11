@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { MediaCarousel } from "@/components/MediaCarousel";
 import { MediaLightbox } from "@/components/MediaLightBox";
 import { ThoughtsForm } from "@/components/ThoughtsForm";
-import { BeamBadge } from "@/components/BeamBade";
+import { BeamBadge } from "@/components/BeamBadge";
 import { projects } from "@/utils/projectsData"; // Assuming you have a projects data file
 
 export default function ProjectDetail() {
@@ -17,8 +17,8 @@ export default function ProjectDetail() {
       {/* HERO */}
       <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 md:grid-cols-[340px_1fr]">
         <BeamBadge
-          logo={project.logo} // optional png/svg
-          label={project.badge || "MULTI-TENANCY"} // e.g., key theme
+          logo={project.logo}
+          label={project.badge || "MULTI-TENANCY"}
         />
 
         <div className="self-center">

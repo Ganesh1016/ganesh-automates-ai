@@ -51,95 +51,95 @@ export default function Projects() {
           {/* Projects list */}
           <div className="space-y-10">
             {projects.map((p) => (
-              <motion.article
-                key={p.id}
-                variants={item}
-                whileHover={{
-                  y: -6,
-                  boxShadow: "0 0 40px rgba(56,189,248,0.18)",
-                }}
-                transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                className={`relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8 shadow-[0_12px_40px_rgba(2,6,23,0.55)] backdrop-blur-xl ${
-                  p.featured ? "ring-1 ring-sky-400/20" : ""
-                }`}
-              >
-                {/* light gradient hint */}
-                <div className="pointer-events-none absolute inset-0 opacity-[0.08] bg-gradient-to-br from-sky-400 via-transparent to-indigo-500" />
+              <Link to={`/projects/${p.slug}`}>
+                <motion.article
+                  key={p.id}
+                  variants={item}
+                  whileHover={{
+                    y: -6,
+                    boxShadow: "0 0 40px rgba(56,189,248,0.18)",
+                  }}
+                  transition={{ type: "spring", stiffness: 260, damping: 22 }}
+                  className={`relative overflow-hidden rounded-2xl my-8 border border-white/10 bg-white/5 p-6 md:p-8 shadow-[0_12px_40px_rgba(2,6,23,0.55)] backdrop-blur-xl ${
+                    p.featured ? "ring-1 ring-sky-400/20" : ""
+                  }`}
+                >
+                  {/* light gradient hint */}
+                  <div className="pointer-events-none absolute inset-0 opacity-[0.08] bg-gradient-to-br from-sky-400 via-transparent to-indigo-500" />
 
-                <div className="relative grid items-center gap-8 md:grid-cols-2">
-                  {/* Text */}
-                  <div className="space-y-6">
-                    {p.featured && (
-                      <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs font-medium text-white/80">
-                        <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />{" "}
-                        Featured Project
-                      </span>
-                    )}
+                  <div className="relative grid items-center gap-8 md:grid-cols-2">
+                    {/* Text */}
+                    <div className="space-y-6">
+                      {p.featured && (
+                        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs font-medium text-white/80">
+                          <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />{" "}
+                          Featured Project
+                        </span>
+                      )}
 
-                    <header>
-                      <Link to={`/projects/${p.slug}`}>
+                      <header>
                         <h3 className="text-2xl md:text-3xl font-bold mb-3 hover:underline decoration-sky-400/40">
                           {p.title}
                         </h3>
-                      </Link>
-                      <p className="text-base md:text-lg text-white/70">
-                        {p.description}
-                      </p>
-                    </header>
 
-                    <div className="grid gap-4">
-                      <Block heading="Problem Solved" content={p.problem} />
-                      <Block heading="Solution" content={p.solution} />
-                      <Block heading="Impact" content={p.impact} strong />
+                        <p className="text-base md:text-lg text-white/70">
+                          {p.description}
+                        </p>
+                      </header>
+
+                      <div className="grid gap-4">
+                        <Block heading="Problem Solved" content={p.problem} />
+                        <Block heading="Solution" content={p.solution} />
+                        <Block heading="Impact" content={p.impact} strong />
+                      </div>
+
+                      <div>
+                        <h4 className="mb-2 font-semibold">Tech Stack</h4>
+                        <motion.ul
+                          className="flex flex-wrap gap-2"
+                          variants={{
+                            show: { transition: { staggerChildren: 0.04 } },
+                          }}
+                          initial="hidden"
+                          whileInView="show"
+                          viewport={{ once: true }}
+                        >
+                          {p.stack.map((t) => (
+                            <motion.li
+                              key={t}
+                              variants={{
+                                hidden: { scale: 0.98, opacity: 0 },
+                                show: { scale: 1, opacity: 1 },
+                              }}
+                              whileHover={{ y: -2 }}
+                              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70"
+                            >
+                              {t}
+                            </motion.li>
+                          ))}
+                        </motion.ul>
+                      </div>
+
+                      <div className="flex flex-wrap gap-3 pt-2">
+                        <Button asChild className="h-10 rounded-xl">
+                          <a href={p.github} target="_blank" rel="noreferrer">
+                            <Github className="mr-2 h-4 w-4" /> View Code
+                          </a>
+                        </Button>
+                        <Button
+                          asChild
+                          variant="secondary"
+                          className="h-10 rounded-xl bg-white/8 text-white hover:bg-white/15"
+                        >
+                          <a href={p.demo} target="_blank" rel="noreferrer">
+                            <ExternalLink className="mr-2 h-4 w-4" /> Live Demo
+                          </a>
+                        </Button>
+                      </div>
                     </div>
 
-                    <div>
-                      <h4 className="mb-2 font-semibold">Tech Stack</h4>
-                      <motion.ul
-                        className="flex flex-wrap gap-2"
-                        variants={{
-                          show: { transition: { staggerChildren: 0.04 } },
-                        }}
-                        initial="hidden"
-                        whileInView="show"
-                        viewport={{ once: true }}
-                      >
-                        {p.stack.map((t) => (
-                          <motion.li
-                            key={t}
-                            variants={{
-                              hidden: { scale: 0.98, opacity: 0 },
-                              show: { scale: 1, opacity: 1 },
-                            }}
-                            whileHover={{ y: -2 }}
-                            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70"
-                          >
-                            {t}
-                          </motion.li>
-                        ))}
-                      </motion.ul>
-                    </div>
+                    {/* Screenshot */}
 
-                    <div className="flex flex-wrap gap-3 pt-2">
-                      <Button asChild className="h-10 rounded-xl">
-                        <a href={p.github} target="_blank" rel="noreferrer">
-                          <Github className="mr-2 h-4 w-4" /> View Code
-                        </a>
-                      </Button>
-                      <Button
-                        asChild
-                        variant="secondary"
-                        className="h-10 rounded-xl bg-white/8 text-white hover:bg-white/15"
-                      >
-                        <a href={p.demo} target="_blank" rel="noreferrer">
-                          <ExternalLink className="mr-2 h-4 w-4" /> Live Demo
-                        </a>
-                      </Button>
-                    </div>
-                  </div>
-
-                  {/* Screenshot */}
-                  <Link to={`/projects/${p.slug}`} className="block">
                     <motion.div
                       whileHover={{ scale: 1.015 }}
                       className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5"
@@ -172,9 +172,9 @@ export default function Projects() {
                         </div>
                       )}
                     </motion.div>
-                  </Link>
-                </div>
-              </motion.article>
+                  </div>
+                </motion.article>
+              </Link>
             ))}
           </div>
 
