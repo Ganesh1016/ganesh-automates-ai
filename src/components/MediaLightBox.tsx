@@ -1,5 +1,6 @@
 // components/media/MediaLightbox.tsx
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -25,20 +26,20 @@ export function MediaLightbox({ items, open, startIndex = 0, onClose }: Props) {
   const total = items.length;
   const active = items[index];
 
-  // lock scroll & focus trap (simple)
+  // Scroll lock + hotkeys
   React.useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const handler = (e: KeyboardEvent) => {
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") nextSlide();
       if (e.key === "ArrowLeft") prevSlide();
     };
-    window.addEventListener("keydown", handler);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
-      window.removeEventListener("keydown", handler);
+      window.removeEventListener("keydown", onKey);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
@@ -50,31 +51,31 @@ export function MediaLightbox({ items, open, startIndex = 0, onClose }: Props) {
   function prevSlide() {
     setIndex((i) => (i - 1 + total) % total);
   }
-
   function nextSlide() {
     setIndex((i) => (i + 1) % total);
   }
 
-  return (
+  // ✅ Portal preserves your design but escapes stacking contexts
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-[999] bg-black/70 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
         >
-          {/* container */}
+          {/* dialog container */}
           <div
             role="dialog"
             aria-modal="true"
-            className="absolute inset-0 m-auto flex max-h-[92vh] max-w-[92vw] items-center justify-center p-4"
+            className="absolute inset-0 m-auto flex max-h[92vh] max-w-[92vw] items-center justify-center p-4"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* media with drag/swipe */}
+            {/* media with rounded corners + spring ease + swipe */}
             <motion.div
-              key={active.id}
+              key={active?.id}
               className="relative"
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -87,7 +88,7 @@ export function MediaLightbox({ items, open, startIndex = 0, onClose }: Props) {
                 if (info.offset.x > 80) prevSlide();
               }}
             >
-              {active.type === "image" ? (
+              {active?.type === "image" ? (
                 <img
                   src={active.src}
                   alt={active.alt || ""}
@@ -96,8 +97,8 @@ export function MediaLightbox({ items, open, startIndex = 0, onClose }: Props) {
                 />
               ) : (
                 <video
-                  src={active.src}
-                  poster={active.poster}
+                  src={active?.src}
+                  poster={active?.poster}
                   controls
                   className="max-h-[88vh] max-w-[88vw] rounded-xl bg-black shadow-2xl"
                 />
@@ -105,7 +106,7 @@ export function MediaLightbox({ items, open, startIndex = 0, onClose }: Props) {
 
               {/* caption + counter */}
               <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
-                {active.caption && (
+                {active?.caption && (
                   <span className="rounded-lg bg-black/60 px-3 py-1 text-sm text-white/90 backdrop-blur">
                     {active.caption}
                   </span>
@@ -116,36 +117,37 @@ export function MediaLightbox({ items, open, startIndex = 0, onClose }: Props) {
               </div>
             </motion.div>
 
-            {/* controls */}
+            {/* controls — high-contrast but still rounded & subtle */}
             {total > 1 && (
               <>
                 <button
                   aria-label="Previous"
-                  className="absolute left-4 top-1/2 -translate-y-1/2 rounded-lg border border-white/10 bg-white/10 p-2 text-white/90 backdrop-blur transition hover:bg-white/15"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-white p-2 text-black shadow-lg ring-1 ring-black/10 hover:bg-white/90 transition"
                   onClick={prevSlide}
                 >
-                  <ChevronLeft className="h-5 w-5" />
+                  <ChevronLeft className="h-5 w-5" strokeWidth={2.5} />
                 </button>
                 <button
                   aria-label="Next"
-                  className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg border border-white/10 bg-white/10 p-2 text-white/90 backdrop-blur transition hover:bg-white/15"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-white p-2 text-black shadow-lg ring-1 ring-black/10 hover:bg-white/90 transition"
                   onClick={nextSlide}
                 >
-                  <ChevronRight className="h-5 w-5" />
+                  <ChevronRight className="h-5 w-5" strokeWidth={2.5} />
                 </button>
               </>
             )}
 
             <button
               aria-label="Close"
-              className="absolute right-4 top-4 rounded-lg border border-white/10 bg-white/10 p-2 text-white/90 backdrop-blur transition hover:bg-white/15"
+              className="absolute top-4 right-4 z-50 rounded-full bg-white p-2 text-black shadow-lg ring-1 ring-black/10 hover:bg-white/90 transition"
               onClick={onClose}
             >
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" strokeWidth={2.5} />
             </button>
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

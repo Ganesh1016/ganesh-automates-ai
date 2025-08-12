@@ -8,7 +8,7 @@ export function MediaCarousel({ items }) {
 
   return (
     <>
-      <div className="rounded-2xl border border-white/10 bg-white/5 p-3 backdrop-blur-xl">
+      <div className="rounded-2xl border border-white/10 bg-white/5 p-3 backdrop-blur-xl z-50">
         <button
           onClick={() => {
             setOpen(true);
