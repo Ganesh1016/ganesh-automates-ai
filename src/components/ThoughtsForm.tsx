@@ -1,6 +1,7 @@
 // components/feedback/ThoughtsForm.tsx
 import * as React from "react";
 import { motion } from "framer-motion";
+ import { API_BASE_URL } from "../lib/config";
 
 type Props = {
   projectSlug: string;
@@ -9,7 +10,7 @@ type Props = {
 
 export function ThoughtsForm({
   projectSlug,
-  endpoint = "http://localhost:3000/api/feedback",
+  endpoint = `${API_BASE_URL}/api/feedback`,
 }: Props) {
   const [message, setMessage] = React.useState("");
   const [name, setName] = React.useState("");

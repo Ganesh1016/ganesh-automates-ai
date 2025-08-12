@@ -5,6 +5,7 @@ import { Calendar, Briefcase, Building2 } from "lucide-react";
 import ReactMarkdown from "react-markdown"; // npm i react-markdown remark-gfm
 import remarkGfm from "remark-gfm";
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../lib/config";
 import { MediaCarousel } from "@/components/MediaCarousel";
 import { ThoughtsForm } from "@/components/ThoughtsForm";
 import { BeamBadge } from "@/components/BeamBadge";
@@ -18,7 +19,7 @@ export default function ProjectDetail() {
   useEffect(() => {
     const fetchProject = async () => {
       try {
-        const res = await fetch(`http://localhost:3000/api/projects/${slug}`);
+        const res = await fetch(`${API_BASE_URL}/api/projects/${slug}`);
         if (!res.ok) throw new Error("Failed to fetch project");
         const data = await res.json();
         setProject(data);

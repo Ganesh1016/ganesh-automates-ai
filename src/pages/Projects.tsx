@@ -6,6 +6,7 @@ import { motion, Variants } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Project } from "@/utils/projectsData"; // Import Project type
 import axios from 'axios';
+import { API_BASE_URL } from "../lib/config";
 
 const container: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -28,7 +29,7 @@ export default function Projects() {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await axios.get<Project[]>("http://localhost:3000/api/projects");
+        const response = await axios.get<Project[]>(`${API_BASE_URL}/api/projects`);
         setProjects(response.data);
       } catch (error) {
         console.error("Error fetching projects:", error);

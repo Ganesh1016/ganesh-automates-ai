@@ -16,6 +16,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from 'axios';
+import { API_BASE_URL } from "../lib/config";
 
 const schema = z.object({
   name: z.string().min(2, "Please enter your full name"),
@@ -47,7 +48,7 @@ export default function Contact() {
   async function onSubmit(data: FormData) {
     if (data.website) return; // honeypot
     try {
-      const response = await axios.post("http://localhost:3000/api/contact", {
+      const response = await axios.post(`${API_BASE_URL}/api/contact`, {
         name: data.name,
         email: data.email,
         project: data.project,
