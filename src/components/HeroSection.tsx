@@ -33,7 +33,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.05 }}
-          className="mx-auto bg-gradient-to-b from-white to-white/80 bg-clip-text text-4xl font-extrabold leading-[1.1] text-transparent sm:text-5xl md:text-6xl"
+          className="mx-auto bg-gradient-to-b from-white to-white/80 bg-clip-text text-4xl font-extrabold leading-[1.22] pb-[0.1em] text-transparent sm:text-5xl md:text-6xl"
         >
           I build <Accent>AI‑powered tools</Accent>, scalable MVPs, and
           <Accent> smart workflows</Accent> for fast‑moving teams.
@@ -55,23 +55,28 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-9 flex flex-wrap items-center justify-center gap-3"
+          className="mt-9 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-4"
         >
-          <Link to="/projects">
-            <Button className="h-11 rounded-2xl px-5 text-base shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset]">
+          <Link to="/projects" className="w-full ">
+            <Button className="h-11 w-full  rounded-2xl px-5 text-base shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset]">
               View Projects
             </Button>
           </Link>
-          <Link to="/services">
+          <Link to="/services" className="w-full ">
             <Button
               variant="secondary"
-              className="h-11 rounded-2xl bg-white/5 px-5 text-base text-white hover:bg-white/10"
+              className="h-11 w-full md:w-auto rounded-2xl bg-white/5 px-5 text-base text-white hover:bg-white/10"
             >
               Explore Services
             </Button>
           </Link>
-          <a href="/book" className="group">
-            <Button className="h-11 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 px-5 text-base text-white shadow-lg shadow-blue-500/20 transition-[filter,transform] hover:brightness-110 active:scale-[0.99]">
+          <a
+            href="https://calendly.com/ganeshgajelly-dev/30min"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full  group"
+          >
+            <Button className="h-11 w-full rounded-2xl bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 px-5 text-base text-white shadow-lg shadow-blue-500/20 transition-[filter,transform] hover:brightness-110 active:scale-[0.99]">
               Book a Call
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Button>
@@ -89,8 +94,6 @@ export default function HeroSection() {
           <span>AWS & Vercel</span>
         </div>
       </div>
-
-      
     </section>
   );
 }
