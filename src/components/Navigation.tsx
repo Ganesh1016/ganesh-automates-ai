@@ -46,9 +46,16 @@ export const Navigation: React.FC = () => {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button variant="primary" size="sm">
-              Book a Call
-            </Button>
+            <a
+              href="https://calendly.com/ganeshgajelly-dev/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full"
+            >
+              <Button variant="primary" size="sm">
+                Book a Call
+              </Button>
+            </a>
           </div>
 
           {/* Mobile menu button */}

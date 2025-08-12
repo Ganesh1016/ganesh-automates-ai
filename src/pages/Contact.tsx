@@ -15,7 +15,7 @@ import {
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import axios from 'axios';
+import axios from "axios";
 import { API_BASE_URL } from "../lib/config";
 
 const schema = z.object({
@@ -88,10 +88,10 @@ export default function Contact() {
 
   return (
     <Layout>
-      <section className="relative pt-24 pb-16 px-6">
+      <section className="relative w-full overflow-x-hidden pt-24 pb-16">
         <BackgroundTexture />
 
-        <div className="relative z-10 container mx-auto max-w-6xl">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
           {/* Header */}
           <div className="text-center mb-16">
             <h1 className="text-4xl md:text-6xl font-bold mb-4">
@@ -103,7 +103,7 @@ export default function Contact() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-stretch">
             {/* LEFT: Form + Quick Response */}
             <div className="flex min-h-full flex-col gap-8">
               {/* Contact Form */}
@@ -311,7 +311,10 @@ export default function Contact() {
 /* Background texture matching the rest of the site */
 function BackgroundTexture() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 overflow-hidden max-w-[100vw]"
+    >
       <div className="absolute inset-0 bg-[#050816]" />
       <div className="absolute inset-0 bg-[radial-gradient(900px_520px_at_80%_10%,rgba(56,189,248,0.16),transparent_60%),radial-gradient(700px_520px_at_20%_30%,rgba(99,102,241,0.18),transparent_60%)]" />
       <div className="absolute inset-0 opacity-[0.12] [mask-image:radial-gradient(70%_50%_at_50%_40%,black,transparent)] bg-[linear-gradient(to_right,rgba(255,255,255,.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.07)_1px,transparent_1px)] bg-[size:32px_32px]" />
