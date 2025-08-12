@@ -28,13 +28,13 @@ type FormData = z.infer<typeof schema>;
 export default function Contact() {
   const {
     register,
-    handleSubmit, // <-- from react-hook-form
+    handleSubmit,
     formState: { errors, isSubmitting, isSubmitSuccessful },
     reset,
     watch,
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
-  // For WhatsApp prefill (optional)
+  // WhatsApp prefill
   const watchName = watch("name");
   const watchProject = watch("project");
   const waHref = `https://wa.me/917400104321?text=${encodeURIComponent(
@@ -44,8 +44,8 @@ export default function Contact() {
   )}`;
 
   async function onSubmit(data: FormData) {
-    if (data.website) return; // honeypot bot trap
-    // TODO: call your API here (FastAPI/Next API/etc.)
+    if (data.website) return; // honeypot
+    // TODO: call your API
     console.log("Form submitted:", data);
     reset();
   }
@@ -62,7 +62,7 @@ export default function Contact() {
       icon: MessageCircle,
       label: "WhatsApp",
       value: "+91 7400104321",
-      href: waHref, // prefilled message
+      href: waHref,
       primary: false,
     },
     {
@@ -76,115 +76,132 @@ export default function Contact() {
 
   return (
     <Layout>
-      <div className="pt-24 pb-16 px-6">
-        <div className="container mx-auto max-w-4xl">
+      <section className="relative pt-24 pb-16 px-6">
+        <BackgroundTexture />
+
+        <div className="relative z-10 container mx-auto max-w-6xl">
           {/* Header */}
           <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Let&apos;s <span className="text-primary">Connect</span>
+            <h1 className="text-4xl md:text-6xl font-bold mb-4">
+              Let&apos;s <span className="text-primary">Build Together</span>
             </h1>
-            <p className="text-xl text-muted-foreground">
-              Ready to bring your ideas to life? Let&apos;s discuss your
-              project.
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Whether you have a well-defined project or just an idea, let’s
+              explore how we can turn it into something impactful.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12">
-            {/* Contact Form */}
-            <div className="gradient-card rounded-2xl border border-border p-8">
-              <h2 className="text-2xl font-bold mb-6">Start a Conversation</h2>
+          <div className="grid md:grid-cols-2 gap-12 items-stretch">
+            {/* LEFT: Form + Quick Response */}
+            <div className="flex min-h-full flex-col gap-8">
+              {/* Contact Form */}
+              <div className="gradient-card rounded-2xl border border-border p-8 backdrop-blur-md flex-1 flex flex-col">
+                <h2 className="text-2xl font-bold mb-6">
+                  Start a Conversation
+                </h2>
 
-              {/* Use RHF's handleSubmit here (NOT your own) */}
-              <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="space-y-6"
-                noValidate
-              >
-                <div>
-                  <Label htmlFor="name">Your Name</Label>
-                  <Input
-                    id="name"
-                    placeholder="John Doe"
-                    autoComplete="name"
-                    aria-invalid={!!errors.name}
-                    {...register("name")}
-                    className="mt-2"
-                  />
-                  {errors.name && (
-                    <p className="mt-1 text-sm text-red-400">
-                      {errors.name.message}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <Label htmlFor="email">Email Address</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="john@company.com"
-                    autoComplete="email"
-                    aria-invalid={!!errors.email}
-                    {...register("email")}
-                    className="mt-2"
-                  />
-                  {errors.email && (
-                    <p className="mt-1 text-sm text-red-400">
-                      {errors.email.message}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <Label htmlFor="project">Tell me about your project</Label>
-                  <Textarea
-                    id="project"
-                    rows={6}
-                    placeholder="I need help building an AI-powered..."
-                    aria-invalid={!!errors.project}
-                    {...register("project")}
-                    className="mt-2"
-                  />
-                  {errors.project && (
-                    <p className="mt-1 text-sm text-red-400">
-                      {errors.project.message}
-                    </p>
-                  )}
-                </div>
-
-                {/* Honeypot */}
-                <input
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  {...register("website")}
-                  className="hidden"
-                />
-
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="lg"
-                  className="w-full"
-                  disabled={isSubmitting}
+                <form
+                  onSubmit={handleSubmit(onSubmit)}
+                  className="space-y-6"
+                  noValidate
                 >
-                  <Send size={16} />
-                  {isSubmitting ? "Sending…" : "Send Message"}
-                </Button>
+                  <div>
+                    <Label htmlFor="name">Your Name</Label>
+                    <Input
+                      id="name"
+                      placeholder="John Doe"
+                      autoComplete="name"
+                      aria-invalid={!!errors.name}
+                      {...register("name")}
+                      className="mt-2"
+                    />
+                    {errors.name && (
+                      <p className="mt-1 text-sm text-red-400">
+                        {errors.name.message}
+                      </p>
+                    )}
+                  </div>
 
-                {isSubmitSuccessful && (
-                  <p className="text-sm text-emerald-400">
-                    Thanks! I’ll get back to you shortly.
-                  </p>
-                )}
-              </form>
+                  <div>
+                    <Label htmlFor="email">Email Address</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="john@company.com"
+                      autoComplete="email"
+                      aria-invalid={!!errors.email}
+                      {...register("email")}
+                      className="mt-2"
+                    />
+                    {errors.email && (
+                      <p className="mt-1 text-sm text-red-400">
+                        {errors.email.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label htmlFor="project">Tell me about your project</Label>
+                    <Textarea
+                      id="project"
+                      rows={6}
+                      placeholder="I need help building an AI-powered..."
+                      aria-invalid={!!errors.project}
+                      {...register("project")}
+                      className="mt-2"
+                    />
+                    {errors.project && (
+                      <p className="mt-1 text-sm text-red-400">
+                        {errors.project.message}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Honeypot */}
+                  <input
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    {...register("website")}
+                    className="hidden"
+                  />
+
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="lg"
+                    className="w-full"
+                    disabled={isSubmitting}
+                  >
+                    <Send size={16} />
+                    {isSubmitting ? "Sending…" : "Send Message"}
+                  </Button>
+
+                  {isSubmitSuccessful && (
+                    <p className="text-sm text-emerald-400">
+                      Thanks! I’ll get back to you shortly.
+                    </p>
+                  )}
+                </form>
+              </div>
+
+              {/* Quick Response — moved under the form */}
+              <div className="gradient-card rounded-xl border border-border p-6 backdrop-blur-md">
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-3 h-3 bg-primary rounded-full animate-pulse" />
+                  <span className="font-medium">Quick Response</span>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  I typically respond within 2–4 hours during business days.
+                </p>
+              </div>
             </div>
 
-            {/* Contact Info */}
+            {/* RIGHT: Contact Info / Booking / Social */}
             <div className="space-y-8">
               {/* Direct Contact */}
-              <div>
-                <h3 className="text-2xl font-bold mb-6">Get in Touch</h3>
+              <div className="gradient-card rounded-2xl border border-border p-6 backdrop-blur-md">
+                <h3 className="text-xl font-bold mb-6">Direct Contact</h3>
                 <div className="space-y-4">
                   {contactMethods.map((method) => (
                     <a
@@ -192,9 +209,9 @@ export default function Contact() {
                       href={method.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`flex items-center gap-4 p-4 rounded-xl border transition-all duration-300 hover:scale-105 ${
+                      className={`flex items-center gap-4 p-4 rounded-xl border transition-all duration-300 hover:scale-[1.02] ${
                         method.primary
-                          ? "bg-primary/10 border-primary/20 hover:bg-primary/20"
+                          ? "bg-primary/10 border-primary/30 hover:bg-primary/20"
                           : "bg-secondary/50 border-border hover:bg-secondary/70"
                       }`}
                     >
@@ -222,11 +239,11 @@ export default function Contact() {
               </div>
 
               {/* Calendar Booking */}
-              <div className="gradient-card rounded-2xl border border-border p-6">
+              <div className="gradient-card rounded-2xl border border-border p-6 backdrop-blur-md">
                 <h3 className="text-xl font-bold mb-4">Book a Free Call</h3>
                 <p className="text-muted-foreground mb-6">
-                  Prefer to talk? Schedule a 30-minute discovery call to discuss
-                  your project in detail.
+                  Schedule a 30-minute discovery call to explore your idea or
+                  project in depth.
                 </p>
                 <a
                   href="https://calendly.com/ganeshgajelly-dev/30min"
@@ -242,7 +259,7 @@ export default function Contact() {
               </div>
 
               {/* Social Links */}
-              <div>
+              <div className="gradient-card rounded-2xl border border-border p-6 backdrop-blur-md">
                 <h3 className="text-xl font-bold mb-4">Follow My Work</h3>
                 <div className="flex gap-4">
                   <a
@@ -271,21 +288,21 @@ export default function Contact() {
                   </a>
                 </div>
               </div>
-
-              {/* Quick Response */}
-              <div className="gradient-card rounded-xl border border-border p-6">
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="w-3 h-3 bg-primary rounded-full animate-pulse" />
-                  <span className="font-medium">Quick Response</span>
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  I typically respond within 2–4 hours during business days.
-                </p>
-              </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </Layout>
+  );
+}
+
+/* Background texture matching the rest of the site */
+function BackgroundTexture() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      <div className="absolute inset-0 bg-[#050816]" />
+      <div className="absolute inset-0 bg-[radial-gradient(900px_520px_at_80%_10%,rgba(56,189,248,0.16),transparent_60%),radial-gradient(700px_520px_at_20%_30%,rgba(99,102,241,0.18),transparent_60%)]" />
+      <div className="absolute inset-0 opacity-[0.12] [mask-image:radial-gradient(70%_50%_at_50%_40%,black,transparent)] bg-[linear-gradient(to_right,rgba(255,255,255,.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.07)_1px,transparent_1px)] bg-[size:32px_32px]" />
+    </div>
   );
 }
