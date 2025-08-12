@@ -9,7 +9,7 @@ type Props = {
 
 export function ThoughtsForm({
   projectSlug,
-  endpoint = "/api/feedback",
+  endpoint = "http://localhost:3000/api/feedback",
 }: Props) {
   const [message, setMessage] = React.useState("");
   const [name, setName] = React.useState("");

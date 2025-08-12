@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Calendar, Briefcase, Building2 } from "lucide-react";
 import ReactMarkdown from "react-markdown"; // npm i react-markdown remark-gfm
 import remarkGfm from "remark-gfm";
-
+import { useEffect, useState } from "react";
 import { MediaCarousel } from "@/components/MediaCarousel";
 import { ThoughtsForm } from "@/components/ThoughtsForm";
 import { BeamBadge } from "@/components/BeamBadge";
@@ -12,7 +12,26 @@ import { projects } from "@/utils/projectsData";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const project = projects.find((p) => p.slug === slug);
+  const [project, setProject] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProject = async () => {
+      try {
+        const res = await fetch(`http://localhost:3000/api/projects/${slug}`);
+        if (!res.ok) throw new Error("Failed to fetch project");
+        const data = await res.json();
+        setProject(data);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchProject();
+  }, [slug]);
+
+  if (loading) return <div className="p-10">Loading...</div>;
   if (!project) return <div className="p-10">Not found.</div>;
 
   return (
@@ -27,14 +46,12 @@ export default function ProjectDetail() {
           </h1>
           <p className="text-white/70 text-lg mb-6">{project.summary}</p>
 
-          {/* Meta chips (distinct from tech stack) */}
           <MetaChips
             year={project.year}
             role={project.role}
             company={project.company}
           />
 
-          {/* Stack tags */}
           <div className="mt-4 flex flex-wrap gap-2">
             {project.stack?.map((t: string) => (
               <span
@@ -53,7 +70,7 @@ export default function ProjectDetail() {
         <MediaCarousel items={project.media || []} />
       </div>
 
-      {/* CASE STUDY — Narrative sections */}
+      {/* CASE STUDY */}
       <div className="relative z-10 mx-auto mt-12 max-w-6xl px-6 space-y-8">
         <NarrativeSection
           id="problem"

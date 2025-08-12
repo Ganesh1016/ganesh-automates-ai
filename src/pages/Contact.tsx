@@ -15,6 +15,7 @@ import {
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import axios from 'axios';
 
 const schema = z.object({
   name: z.string().min(2, "Please enter your full name"),
@@ -45,9 +46,19 @@ export default function Contact() {
 
   async function onSubmit(data: FormData) {
     if (data.website) return; // honeypot
-    // TODO: call your API
-    console.log("Form submitted:", data);
-    reset();
+    try {
+      const response = await axios.post("http://localhost:3000/api/contact", {
+        name: data.name,
+        email: data.email,
+        project: data.project,
+      });
+
+      console.log("Form submitted successfully:", response.data);
+      reset();
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      // You might want to display an error message to the user here
+    }
   }
 
   const contactMethods = [

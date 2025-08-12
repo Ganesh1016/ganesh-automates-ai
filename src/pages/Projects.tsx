@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, ArrowUpRight, Sparkles } from "lucide-react";
 import { motion, Variants } from "framer-motion";
-import { projects } from "@/utils/projectsData";
 import { Link } from "react-router-dom";
+import { Project } from "@/utils/projectsData"; // Import Project type
+import axios from 'axios';
 
 const container: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -22,6 +23,21 @@ const container: Variants = {
 const item = { hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } };
 
 export default function Projects() {
+  const [projects, setProjects] = useState<Project[]>([]);
+
+  useEffect(() => {
+    const fetchProjects = async () => {
+      try {
+        const response = await axios.get<Project[]>("http://localhost:3000/api/projects");
+        setProjects(response.data);
+      } catch (error) {
+        console.error("Error fetching projects:", error);
+      }
+    };
+
+    fetchProjects();
+  }, []);
+
   return (
     <Layout>
       <section className="relative min-h-screen pt-24 pb-20">
