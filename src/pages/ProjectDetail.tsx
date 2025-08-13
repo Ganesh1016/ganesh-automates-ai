@@ -76,22 +76,22 @@ export default function ProjectDetail() {
         <NarrativeSection
           id="problem"
           title="Problem"
-          intro={project.problem}
-          md={project.problemMd}
+          // intro="Hello world"
+          md={project.problemMd || project.problem}
           accent="from-rose-500/15 to-transparent"
         />
         <NarrativeSection
           id="solution"
           title="Solution"
-          intro={project.solution}
-          md={project.solutionMd}
+          // intro={project.solution}
+          md={project.solutionMd || project.solution}
           accent="from-sky-500/15 to-transparent"
         />
         <NarrativeSection
           id="impact"
           title="Impact"
-          intro={project.impact}
-          md={project.impactMd}
+          // intro={project.impact}
+          md={project.impactMd || project.impact}
           accent="from-emerald-500/15 to-transparent"
           strong
         />

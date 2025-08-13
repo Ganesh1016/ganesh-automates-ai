@@ -5,7 +5,7 @@ import { ExternalLink, Github, ArrowUpRight, Sparkles } from "lucide-react";
 import { motion, Variants } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Project } from "@/utils/projectsData"; // Import Project type
-import axios from 'axios';
+import axios from "axios";
 import { API_BASE_URL } from "../lib/config";
 
 const container: Variants = {
@@ -29,7 +29,9 @@ export default function Projects() {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await axios.get<Project[]>(`${API_BASE_URL}/api/projects`);
+        const response = await axios.get<Project[]>(
+          `${API_BASE_URL}/api/projects`
+        );
         setProjects(response.data);
       } catch (error) {
         console.error("Error fetching projects:", error);
@@ -109,11 +111,11 @@ export default function Projects() {
                         </p>
                       </header>
 
-                      <div className="grid gap-4">
+                      {/* <div className="grid gap-4">
                         <Block heading="Problem Solved" content={p.problem} />
                         <Block heading="Solution" content={p.solution} />
                         <Block heading="Impact" content={p.impact} strong />
-                      </div>
+                      </div> */}
 
                       <div>
                         <h4 className="mb-2 font-semibold">Tech Stack</h4>
