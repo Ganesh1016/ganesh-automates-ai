@@ -81,14 +81,20 @@ text-pretty break-words sm:text-5xl md:text-6xl"
         </motion.div>
 
         {/* Tech strip */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/50">
-          <span>React & Node.js</span>
-          <Dot />
-          <span>FastAPI & MongoDB</span>
-          <Dot />
-          <span>OpenAI & LangChain</span>
-          <Dot />
-          <span>AWS & Vercel</span>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          {[
+            "React & Node.js",
+            "FastAPI & MongoDB",
+            "OpenAI & LangChain",
+            "AWS & Vercel",
+          ].map((t) => (
+            <span
+              key={t}
+              className="rounded-full bg-white/5 px-3 py-1 text-xs text-white/70 ring-1 ring-white/10"
+            >
+              {t}
+            </span>
+          ))}
         </div>
       </div>
     </section>
