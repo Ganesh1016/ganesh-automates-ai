@@ -205,7 +205,14 @@ function NarrativeSection({
         {/* rich narrative (markdown) */}
         {md && (
           <div className="prose prose-invert prose-sky mt-4 max-w-none">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{md}</ReactMarkdown>
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                ul: (props) => <ul className="list-disc pl-6" {...props} />,
+              }}
+            >
+              {md}
+            </ReactMarkdown>
           </div>
         )}
       </div>
