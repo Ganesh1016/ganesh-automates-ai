@@ -4,13 +4,6 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
-/**
- * Drop-in hero section with a textured, Koyeb-like background.
- * - Clean, minimal layout
- * - Blue neon accent
- * - Subtle animated grid, beams, and grain
- * - Ready for Tailwind + shadcn/ui
- */
 export default function HeroSection() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden">
@@ -46,8 +39,10 @@ export default function HeroSection() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mx-auto mt-6 max-w-3xl text-balance text-base text-white/70 md:text-lg"
         >
-          Helping startups and enterprises automate, optimize, and scale using
-          AI and clean code. From concept to deployment in days, not months.
+          I’ve led end‑to‑end builds like an AI marketing platform and live
+          preview deploy engine, reducing content turnaround from days to
+          minutes and cutting delivery cycles from weeks to days. Let’s turn
+          specs into shipped software.
         </motion.p>
 
         {/* CTAs */}
@@ -59,7 +54,7 @@ export default function HeroSection() {
         >
           <Link to="/projects" className="w-full ">
             <Button className="h-11 w-full  rounded-2xl px-5 text-base shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset]">
-              View Projects
+              See Projects
             </Button>
           </Link>
           <Link to="/services" className="w-full ">
@@ -77,7 +72,7 @@ export default function HeroSection() {
             className="w-full  group"
           >
             <Button className="h-11 w-full rounded-2xl bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 px-5 text-base text-white shadow-lg shadow-blue-500/20 transition-[filter,transform] hover:brightness-110 active:scale-[0.99]">
-              Book a Call
+              Book a 30‑min Call
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Button>
           </a>

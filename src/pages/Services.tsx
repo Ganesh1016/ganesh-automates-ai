@@ -14,6 +14,7 @@ import {
   PanelsTopLeft,
   ArrowRight,
   Ship,
+  Globe,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -28,83 +29,95 @@ const categories: ServiceCategory[] = [
   {
     title: "AI & Automation",
     description:
-      "Reduce busywork and make workflows observable, repeatable, and fast.",
+      "Cut manual ops with reliable AI agents and pipelines you can audit.",
     icon: Bot,
     services: [
-      "AI workflow automation (OpenAI / tools orchestration)",
-      "Content repurposing & publishing pipelines",
-      "LLM-powered data extraction & summarization",
-      "Internal AI assistants (support, ops, research)",
-      "Quality gates: guardrails, policies, review queues",
+      "Design AI workflows (tool use, retrieval, H/ITL review)",
+      "Content repurposing & multi‑channel publishing",
+      "LLM data extraction, summarization, and routing",
+      "Internal assistants for support, and ops",
+      "Guardrails, policies, and approval queues",
     ],
   },
   {
     title: "Product Development",
     description:
-      "Full-stack apps that are production-ready and easy to iterate on.",
+      "Ship production‑ready apps that are easy to evolve, not just demo.",
     icon: Rocket,
     services: [
-      "SaaS MVPs (auth, billing, dashboards)",
-      "Analytics & admin panels",
-      "File ingestion + vector search experiences",
-      "Role-based access & multi-tenant setups",
-      "Performance profiling and usability polish",
+      "SaaS MVPs (auth, billing, multi‑tenant dashboards)",
+      "Analytics & admin panels your team will actually use",
+      "File ingestion + semantic / vector search ",
+      "RBAC, orgs/spaces, and permissions models",
     ],
   },
   {
     title: "Integrations & APIs",
-    description: "Connect your stack and move data reliably between systems.",
+    description:
+      "Move data between systems with idempotency and retries baked in.",
     icon: PlugZap,
     services: [
-      "Third-party integrations (Stripe, Notion, HubSpot, Slack, etc.)",
-      "Webhooks & event pipelines",
-      "ETL flows and data sync jobs",
-      "Custom REST/GraphQL APIs",
-      "Background workers, queues, and retries",
+      "Stripe, Notion, HubSpot, Slack & custom OAuth apps",
+      "Webhook design and event pipelines",
+      "Custom REST/GraphQL APIs with versioning",
+      "Background workers, queues, and dead‑letter flows",
     ],
   },
   {
     title: "Data & Infra",
-    description: "Stable foundations for AI features and growing products.",
+    description: "Foundations that stay stable as features and traffic grow.",
     icon: Database,
     services: [
-      "Schema design (Postgres/Mongo) & indices",
-      "Vector DB setup and retrieval strategies",
-      "Caching layers (Redis) and rate limits",
-      "CI/CD, environments, and rollbacks",
-      "Observability: logs, metrics, traces",
+      "Postgres/Mongo schema design & indexing strategy",
+      "Vector DB setup and retrieval tuning",
+      "Caching layers (Redis), rate limits, and quotas",
+      "CI/CD, environments, rollbacks, and blue‑green",
+      "Observability: logs, metrics, traces, and alerts",
     ],
   },
-  {
-    title: "Consulting & Architecture",
-    description:
-      "Clarity on what to build, how to build, and what to ignore—for now.",
-    icon: Settings2,
-    services: [
-      "AI adoption strategy and feasibility",
-      "System architecture reviews",
-      "Codebase audits & refactors",
-      "Roadmapping & scoping workshops",
-      "Security, privacy, and data handling patterns",
-    ],
-  },
+  // {
+  //   title: "Consulting & Architecture",
+  //   description:
+  //     "Decide what to build now, what to defer, and why, backed by diagrams.",
+  //   icon: Settings2,
+  //   services: [
+  //     "AI adoption strategy and feasibility mapping",
+  //     "System architecture reviews",
+  //     "Security, privacy, and data‑handling patterns",
+  //   ],
+  // },
   {
     title: "UX & Developer Experience",
-    description:
-      "Interfaces and flows that feel fast—and are a joy to maintain.",
+    description: "Interfaces that feel fast; codebases that stay friendly.",
     icon: PanelsTopLeft,
     services: [
-      "Design systems & component libraries",
-      "Micro-interactions and motion",
-      "Docs, CLI tools, and scaffolds",
-      "Build speed & local developer tooling",
-      "Accessibility & keyboard support",
+      "Design systems & accessible component libraries",
+      "Micro‑interactions and motion that guide attention",
+      "Docs, CLIs, and project scaffolds",
+      "Local dev speedups and hot‑reload happiness",
+    ],
+  },
+  {
+    title: "Website Development",
+    description:
+      "Modern, fast websites that are easy to update and built to grow with your business.",
+    icon: Globe, // pick an icon that matches your style set
+    services: [
+      "Responsive, mobile-friendly designs",
+      "Landing pages that convert visitors into leads",
+      "Multi-page business websites",
+      "Blog and content management setup",
+      "SEO-friendly structure and metadata",
+      "Integration with contact forms, chat, and CRM",
+      "Hosting, domains, and performance optimization",
+      "Ongoing maintenance and content updates",
     ],
   },
 ];
-
 const tools = [
-  "OpenAI / LangChain",
+  "OpenAI / OpenAI SDK",
+  "Claude",
+  "Langchain / Langflow / Langgraph",
   "React / Node.js",
   "FastAPI / Python",
   "TypeScript",
@@ -112,8 +125,9 @@ const tools = [
   "Redis / Queues",
   "Vector DBs",
   "Vercel / AWS",
+  "Cloudflare",
   "Docker / CI/CD",
-  "Stripe",
+  "Stripe/Razorpay",
 ];
 
 export default function Services() {
