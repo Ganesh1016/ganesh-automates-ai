@@ -26,7 +26,9 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.05 }}
-          className="mx-auto bg-gradient-to-b from-white to-white/80 bg-clip-text text-4xl font-extrabold leading-[1.22] pb-[0.1em] text-transparent sm:text-5xl md:text-6xl"
+          className="mx-auto bg-gradient-to-b from-white to-white/80 bg-clip-text 
+text-4xl font-extrabold leading-[1.22] pb-[0.1em] text-transparent
+text-pretty break-words sm:text-5xl md:text-6xl"
         >
           I build <Accent>AI‑powered tools</Accent>, scalable MVPs, and
           <Accent> smart workflows</Accent> for fast‑moving teams.
@@ -95,7 +97,7 @@ export default function HeroSection() {
 
 function Accent({ children }: { children: React.ReactNode }) {
   return (
-    <span className="relative whitespace-nowrap text-transparent [text-shadow:0_0_24px_rgba(56,189,248,0.25)]">
+    <span className="relative text-transparent break-words [text-shadow:0_0_24px_rgba(56,189,248,0.25)]">
       <span className="bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 bg-clip-text">
         {children}
       </span>
