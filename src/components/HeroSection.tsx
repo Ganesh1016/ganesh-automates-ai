@@ -41,10 +41,9 @@ text-pretty break-words sm:text-5xl md:text-6xl"
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mx-auto mt-6 max-w-3xl text-balance text-base text-white/70 md:text-lg"
         >
-          I’ve led end‑to‑end builds like an AI marketing platform and live
-          preview deploy engine, reducing content turnaround from days to
-          minutes and cutting delivery cycles from weeks to days. Let’s turn
-          specs into shipped software.
+          I’ve led end‑to‑end builds like an AI marketing platform, reducing
+          content turnaround from days to minutes and cutting delivery cycles
+          from weeks to days. Let’s turn specs into shipped software.
         </motion.p>
 
         {/* CTAs */}

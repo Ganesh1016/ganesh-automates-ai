@@ -11,6 +11,9 @@ import {
   Linkedin,
   Github,
   Send,
+  Twitter,
+  X,
+  LucideTwitter,
 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -275,7 +278,7 @@ export default function Contact() {
                 <h3 className="text-xl font-bold mb-4">Follow My Work</h3>
                 <div className="flex gap-4">
                   <a
-                    href="https://github.com/ganeshgajelly"
+                    href="https://github.com/Ganesh1016"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-3 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors"
@@ -291,12 +294,12 @@ export default function Contact() {
                     <Linkedin size={20} />
                   </a>
                   <a
-                    href="https://twitter.com/ganeshgajelly"
+                    href="https://twitter.com/ganugajelly"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-3 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors"
                   >
-                    <MessageCircle size={20} />
+                    <LucideTwitter size={20} />
                   </a>
                 </div>
               </div>

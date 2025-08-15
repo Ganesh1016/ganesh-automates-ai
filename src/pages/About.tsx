@@ -45,6 +45,35 @@ const philosophy = [
   },
 ];
 
+const handleDownloadResume = async () => {
+  try {
+    const res = await fetch(
+      "https://assets.ganeshgajelly.com/Ganesh_Gajelly_Resume.pdf",
+      {
+        mode: "cors",
+        cache: "no-cache",
+      }
+    );
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Ganesh_Gajelly_Resume.pdf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  } catch (e) {
+    console.error("Resume download failed:", e);
+    // Optional: show a toast/fallback open in new tab
+    window.open(
+      "https://assets.ganeshgajelly.com/Ganesh_Gajelly_Resume.pdf",
+      "_blank",
+      "noopener,noreferrer"
+    );
+  }
+};
+
 export default function About() {
   return (
     <Layout>
@@ -201,25 +230,43 @@ export default function About() {
                   I'm currently taking on new projects and would love to hear
                   about yours.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a
-                    href="https://calendly.com/ganeshgajelly-dev/30min"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="self-start"
+                <div className="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto">
+                  {/* Schedule a Call */}
+                  <motion.div
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full sm:w-auto"
                   >
-                    <motion.div
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.98 }}
+                    <Button
+                      asChild
+                      variant="primary"
+                      size="lg"
+                      className="w-full sm:w-auto justify-center"
                     >
-                      <Button variant="primary" size="lg">
+                      <a
+                        href="https://calendly.com/ganeshgajelly-dev/30min"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Schedule a Call"
+                      >
                         <ExternalLink size={16} />
                         Schedule a Call
-                      </Button>
-                    </motion.div>
-                  </a>
-                  <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
-                    <Button variant="outline" size="lg">
+                      </a>
+                    </Button>
+                  </motion.div>
+
+                  {/* Download Resume */}
+                  <motion.div
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full sm:w-auto"
+                  >
+                    <Button
+                      variant="outline"
+                      size="lg"
+                      onClick={handleDownloadResume}
+                      className="w-full sm:w-auto justify-center"
+                    >
                       <Download size={16} />
                       Download Resume
                     </Button>
